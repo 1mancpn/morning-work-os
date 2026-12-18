@@ -1,0 +1,1 @@
+ALTER TABLE "User" ADD COLUMN "jiraSyncedAt" TIMESTAMP(3);

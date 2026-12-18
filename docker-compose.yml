@@ -1,0 +1,84 @@
+name: morning
+
+# Self-contained setup: app + Postgres + Redis. Settings come from .env (see .env.example).
+# The intern module needs a second database (INTERN_DATABASE_URL); the bundled Postgres can host it.
+
+networks:
+  internal:
+
+volumes:
+  db:
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: morning-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: morning
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: morning
+    volumes:
+      - db:/var/lib/postgresql/data
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U morning -d morning"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    mem_limit: 512m
+
+  redis:
+    image: redis:7-alpine
+    container_name: morning-redis
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    networks: [internal]
+    mem_limit: 128m
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-}
+        NEXT_PUBLIC_APP_NAME: ${NEXT_PUBLIC_APP_NAME:-}
+        NEXT_PUBLIC_ALLOWED_EMAIL_DOMAIN: ${NEXT_PUBLIC_ALLOWED_EMAIL_DOMAIN:-}
+        NEXT_PUBLIC_HR_EMAILS: ${NEXT_PUBLIC_HR_EMAILS:-}
+        NEXT_PUBLIC_JIRA_SITE: ${NEXT_PUBLIC_JIRA_SITE:-}
+        NEXT_PUBLIC_LIFF_ID: ${NEXT_PUBLIC_LIFF_ID:-}
+        NEXT_PUBLIC_LINE_OA_ID: ${NEXT_PUBLIC_LINE_OA_ID:-}
+        NEXT_PUBLIC_LINE_OA_NAME: ${NEXT_PUBLIC_LINE_OA_NAME:-}
+        NEXT_PUBLIC_OFFICE_LOCATIONS: ${NEXT_PUBLIC_OFFICE_LOCATIONS:-}
+        NEXT_PUBLIC_OFFICE_RADIUS_M: ${NEXT_PUBLIC_OFFICE_RADIUS_M:-}
+    image: morning
+    container_name: morning
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TZ: Asia/Bangkok
+    ports:
+      - "127.0.0.1:3000:3000"   # put a TLS reverse proxy in front for real use
+    volumes:
+      - ./uploads:/app/uploads
+    networks: [internal]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget --spider -q http://127.0.0.1:3000/login || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=50m
+      - /app/.next/cache:rw,noexec,nosuid,size=200m,uid=1001,gid=65533
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    cpus: '0.75'
+    mem_limit: 768m
+    pids_limit: 200

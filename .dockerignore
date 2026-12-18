@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.env*
+README.md
+.DS_Store
+*.log
+.vscode
+.idea
+uploads/
+.pnpm-store
