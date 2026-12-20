@@ -7,8 +7,8 @@ import remarkGfm from "remark-gfm";
 import { safeRehypePlugins } from "@/lib/safe-markdown";
 import { Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { RichEditor } from "@/components/rich-editor";
-import { markdownImg } from "@/components/zoomable-image";
+import { RichEditor } from "@/components/common/rich-editor";
+import { markdownImg } from "@/components/common/zoomable-image";
 import { updateContentField } from "@/lib/actions/content";
 import { toast } from "sonner";
 

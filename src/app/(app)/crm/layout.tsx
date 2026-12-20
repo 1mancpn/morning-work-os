@@ -1,5 +1,5 @@
 import { auth } from "@/lib/auth";
-import { canAccessCrm } from "@/lib/crm-access";
+import { canAccessCrm } from "@/lib/crm/access";
 import { redirect } from "next/navigation";
 
 // CRM เห็นเฉพาะ CEO ก่อน (ค่อยขยายสิทธิ์ทีหลัง) — ป้องกันชั้น layout, ทุก action re-check เองด้วย

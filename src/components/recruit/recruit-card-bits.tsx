@@ -1,6 +1,6 @@
 import { Play, Send, CalendarX2 } from "lucide-react";
 import type { Recruit } from "@/components/recruit/recruit-dialog";
-import { sourceLabel, sourceDot } from "@/lib/recruit-meta";
+import { sourceLabel, sourceDot } from "@/lib/recruit/meta";
 import { cn } from "@/lib/utils";
 
 // ชิ้นส่วนการ์ดที่ใช้ร่วมกันทั้ง list / kanban / calendar ของ recruit

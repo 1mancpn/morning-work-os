@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { parseSysInfo } from "@/lib/share-system-info";
+import { parseSysInfo } from "@/lib/projects/share-system-info";
 import { verifyPin, decryptSecret } from "@/lib/vault-crypto";
 
 export const runtime = "nodejs";

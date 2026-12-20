@@ -6,7 +6,7 @@ import { internPrisma as prisma } from "@/lib/intern-prisma";
 import { actionSession } from "@/lib/auth-guard";
 import { LogbookStatus } from ".prisma/intern-client";
 import { linePush } from "@/lib/integrations/line";
-import { resolveInternUserId } from "@/lib/intern-user-resolver";
+import { resolveInternUserId } from "@/lib/internship/user-resolver";
 
 const reviewSchema = z.object({
   id: z.string(),

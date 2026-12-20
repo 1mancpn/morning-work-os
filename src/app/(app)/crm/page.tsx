@@ -1,9 +1,9 @@
 import { auth } from "@/lib/auth";
-import { canAccessCrm } from "@/lib/crm-access";
+import { canAccessCrm } from "@/lib/crm/access";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/layout/page-header";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Users,

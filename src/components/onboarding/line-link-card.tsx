@@ -67,7 +67,7 @@ export function LineLinkCard({ code, linked }: { code: string; linked: boolean }
       <ol className="space-y-1.5 pl-5 text-sm text-muted-foreground">
         <li className="list-decimal"><Link href={LINE_ADD_FRIEND_URL} target="_blank" className="text-[#06C755] hover:underline">เพิ่มเพื่อน LINE OA</Link> ตามปุ่มด้านบน</li>
         <li className="list-decimal">คัดลอกรหัส 6 หลักด้านล่าง แล้วส่งไปในแชต</li>
-        <li className="list-decimal">รอข้อความยืนยัน — หน้านี้จะเปลี่ยนเป็น "เชื่อมสำเร็จ" อัตโนมัติ</li>
+        <li className="list-decimal">รอข้อความยืนยัน — หน้านี้จะเปลี่ยนเป็น “เชื่อมสำเร็จ” อัตโนมัติ</li>
       </ol>
 
       {/* Code */}

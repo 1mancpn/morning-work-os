@@ -7,7 +7,7 @@ import { KanbanBoard } from "@/components/common/kanban-board";
 import { UserAvatar } from "@/components/common/user-avatar";
 import { SourceTag, DateChips } from "@/components/recruit/recruit-card-bits";
 import type { Recruit, UserLite } from "@/components/recruit/recruit-dialog";
-import { STATUS_META, STATUS_ORDER } from "@/lib/recruit-meta";
+import { STATUS_META, STATUS_ORDER } from "@/lib/recruit/meta";
 
 export function RecruitKanbanView({ items, onMove, onEdit, users }: { items: Recruit[]; onMove: (id: string, status: RecruitStatus) => void; onEdit: (r: Recruit) => void; users: UserLite[] }) {
   const userMap = useMemo(() => new Map(users.map((u) => [u.id, u])), [users]);

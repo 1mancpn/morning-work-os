@@ -8,10 +8,10 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { DateTimePicker } from "@/components/datetime-picker";
+import { DateTimePicker } from "@/components/common/datetime-picker";
 import { UserPicker } from "@/components/content/content-inline";
 import { createRecruit, updateRecruit } from "@/lib/actions/recruit";
-import { STATUS_META, STATUS_ORDER, SOURCE_ORDER, SOURCE_LABEL } from "@/lib/recruit-meta";
+import { STATUS_META, STATUS_ORDER, SOURCE_ORDER, SOURCE_LABEL } from "@/lib/recruit/meta";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 

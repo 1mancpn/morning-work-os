@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { actionSession } from "@/lib/auth-guard";
 import { linePush } from "@/lib/integrations/line";
-import { descToText } from "@/lib/desc-text";
+import { descToText } from "@/lib/tasks/desc-text";
 import { APP_URL } from "@/lib/site-config";
 
 import { HR_EMAILS } from "@/lib/site-config";

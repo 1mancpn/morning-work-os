@@ -2,7 +2,7 @@
 
 import { Code2, Cloud } from "lucide-react";
 import { FaAws } from "react-icons/fa6";
-import type { ShareSysInfoPublic } from "@/lib/share-system-info";
+import type { ShareSysInfoPublic } from "@/lib/projects/share-system-info";
 import { DiagramNode, DiagramConn } from "@/components/share/share-diagram-parts";
 
 // "DevOps / CI-CD" view — same design language as โครงสร้างระบบ, but the pipeline flows

@@ -6,7 +6,7 @@ import { actionSession } from "@/lib/auth-guard";
 import { prisma } from "@/lib/prisma";
 import { internPrisma } from "@/lib/intern-prisma";
 import { linePush } from "@/lib/integrations/line";
-import { resolveInternUserId } from "@/lib/intern-user-resolver";
+import { resolveInternUserId } from "@/lib/internship/user-resolver";
 
 async function requireMentorOrAdmin(internshipId: string) {
   const session = await actionSession();

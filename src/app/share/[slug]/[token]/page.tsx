@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { ShareBoard, type ShareTask, type ShareBoardCol, type ShareLinkItem } from "@/components/share-board";
-import { ShareTaskView } from "@/components/share-task-view";
-import { resolveBoardColumns } from "@/lib/boards";
-import { sysInfoPublic } from "@/lib/share-system-info";
+import { ShareBoard, type ShareTask, type ShareBoardCol, type ShareLinkItem } from "@/components/share/share-board";
+import { ShareTaskView } from "@/components/share/share-task-view";
+import { resolveBoardColumns } from "@/lib/projects/boards";
+import { sysInfoPublic } from "@/lib/projects/share-system-info";
 
 export const dynamic = "force-dynamic";
 

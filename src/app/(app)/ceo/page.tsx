@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/layout/page-header";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -21,11 +21,11 @@ import {
   Sparkles,
   Flame,
 } from "lucide-react";
-import { startOfDay, endOfDay, subDays, format, isToday as isDateToday, startOfWeek, endOfWeek } from "date-fns";
+import { startOfDay, endOfDay, subDays, format, isToday as isDateToday, startOfWeek } from "date-fns";
 import { th } from "date-fns/locale";
-import { getProjectsOverview } from "@/lib/projects";
-import { ProjectOverviewCard } from "@/components/project-overview-card";
-import { PHASE_ORDER, phaseMeta } from "@/lib/project-phase";
+import { getProjectsOverview } from "@/lib/projects/projects";
+import { ProjectOverviewCard } from "@/components/projects/project-overview-card";
+import { PHASE_ORDER, phaseMeta } from "@/lib/projects/phase";
 import { DateNavigator } from "@/components/ceo/date-navigator";
 import { cn } from "@/lib/utils";
 

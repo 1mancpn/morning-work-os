@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { RulesAcceptForm } from "@/components/rules-accept-form";
+import { RulesAcceptForm } from "@/components/auth/rules-accept-form";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Sun,

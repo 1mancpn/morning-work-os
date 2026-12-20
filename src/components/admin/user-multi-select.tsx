@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import { Check, Search, ChevronDown } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { AnchoredDropdown } from "@/components/anchored-dropdown";
+import { AnchoredDropdown } from "@/components/common/anchored-dropdown";
 import { cn } from "@/lib/utils";
 
 type UserOption = { id: string; name: string | null; email: string; image?: string | null; position?: string | null };

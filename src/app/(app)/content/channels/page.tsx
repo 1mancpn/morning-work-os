@@ -2,11 +2,11 @@ import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { redis } from "@/lib/redis";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/layout/page-header";
 import { PagesManager, type FbPick, type Page } from "@/components/content/channel-manager";
 import { ContentTeamManager } from "@/components/content/content-team-manager";
-import { CONTENT_VAULT_ID, contentVaultClientView } from "@/lib/content-vault";
-import { parseTeamIds } from "@/lib/content-team";
+import { CONTENT_VAULT_ID, contentVaultClientView } from "@/lib/content/vault";
+import { parseTeamIds } from "@/lib/content/team";
 import { fbConfigured, type FbPage } from "@/lib/integrations/facebook";
 
 export default async function ChannelsPage({

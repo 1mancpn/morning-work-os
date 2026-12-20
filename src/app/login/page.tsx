@@ -3,9 +3,9 @@ import { redirect } from "next/navigation";
 import { signIn, auth } from "@/lib/auth";
 import { ALLOWED_EMAIL_DOMAIN } from "@/lib/site-config";
 import { Button } from "@/components/ui/button";
-import { Emoji } from "@/components/emoji";
-import { InAppBrowserBanner } from "@/components/in-app-browser-banner";
-import { LineQuickLogin } from "@/components/line-quick-login";
+import { Emoji } from "@/components/common/emoji";
+import { InAppBrowserBanner } from "@/components/layout/in-app-browser-banner";
+import { LineQuickLogin } from "@/components/auth/line-quick-login";
 
 export default async function LoginPage({
   searchParams,

@@ -16,7 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { DatePicker } from "@/components/date-picker";
+import { DatePicker } from "@/components/common/date-picker";
 import { UserMultiSelect } from "@/components/admin/user-multi-select";
 import { createProject } from "@/lib/actions/projects";
 import { toast } from "sonner";

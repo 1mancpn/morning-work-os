@@ -34,7 +34,7 @@ export function CompanyGoalsBoard({
       <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-tint/10 bg-tint/[0.02] py-12 text-center">
         <Target className="size-10 text-muted-foreground" />
         <p className="mt-3 text-sm text-muted-foreground">ยังไม่มีเป้าหมายบริษัท</p>
-        {isAdmin && <p className="mt-1 text-xs text-muted-foreground">กด "สร้างเป้าบริษัท" มุมขวาบนเพื่อเริ่ม</p>}
+        {isAdmin && <p className="mt-1 text-xs text-muted-foreground">กด “สร้างเป้าบริษัท” มุมขวาบนเพื่อเริ่ม</p>}
       </div>
     );
   }

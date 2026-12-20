@@ -243,8 +243,8 @@ model Project {
   vault             String? // encrypted-at-rest JSON of credential entries (ตู้เซฟรหัส)
   boardConfig       String? // JSON: per-board custom columns { [board]: {id,label,color,type}[] }
   tabVisibility     String? // JSON: { [tabKey]: userId[] } — empty/absent = visible to all members
-  memberPerms       String? // JSON: { [userId]: capKey[] } per-member capability toggles (see src/lib/project-access.ts); absent = default member caps
-  teamMeta          String? // JSON: { lead?: userId, roles: { [userId]: { title, order } } } — หัวหน้าโปรเจค + ตำแหน่งรายคนในโปรเจค (ดู src/lib/project-team.ts)
+  memberPerms       String? // JSON: { [userId]: capKey[] } per-member capability toggles (see src/lib/projects/access.ts); absent = default member caps
+  teamMeta          String? // JSON: { lead?: userId, roles: { [userId]: { title, order } } } — หัวหน้าโปรเจค + ตำแหน่งรายคนในโปรเจค (ดู src/lib/projects/team.ts)
   customerReviewers String? // JSON string[] of customer reviewer names (the dropdown shown on EDIT share links)
   shareSystemInfo   String? // JSON: system info shown on the public share page — { stack[], feUrl, beUrl, kdfSalt, pin{salt,hash,fails,lockedUntil}, creds[{id,label,username,secret(pin-enc)}] }
   meetings          ProjectMeeting[]

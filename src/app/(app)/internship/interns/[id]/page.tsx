@@ -2,10 +2,10 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { internPrisma as prisma } from "@/lib/intern-prisma";
+import type { Internship, User } from ".prisma/intern-client";
 import { differenceInCalendarDays, startOfDay, subDays, format } from "date-fns";
 import { th } from "date-fns/locale";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { AvatarZoom } from "@/components/avatar-zoom";
+import { AvatarZoom } from "@/components/common/avatar-zoom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -41,9 +41,9 @@ import { LogbookComments } from "@/components/internship-admin/logbook-comments"
 import { EvaluationDialog } from "@/components/internship-admin/evaluation-dialog";
 import { InsightSummary } from "@/components/internship-admin/insight-summary";
 import { AINarrative } from "@/components/internship-admin/ai-narrative";
-import { Emoji } from "@/components/emoji";
-import { moodFor, isBackdatedEntry, backdatedDays } from "@/lib/mood";
-import { computeInsights, VERDICT_META } from "@/lib/intern-insights";
+import { Emoji } from "@/components/common/emoji";
+import { moodFor, isBackdatedEntry, backdatedDays } from "@/lib/internship/moods";
+import { computeInsights, VERDICT_META } from "@/lib/internship/insights";
 import { INTERN_LINE_EMAIL_DOMAIN } from "@/lib/site-config";
 
 export const dynamic = "force-dynamic";
@@ -618,7 +618,7 @@ export default async function InternDetailPage({
         tone="amber"
       >
         {i ? (
-          <EvaluationsList internshipId={i.id} evaluations={i.evaluations as any} />
+          <EvaluationsList internshipId={i.id} evaluations={i.evaluations} />
         ) : (
           <div className="rounded-lg border border-dashed border-tint/10 py-6 text-center text-sm text-muted-foreground">
             ประเมินผลได้หลังจากนักศึกษามีข้อมูลการฝึกงาน
@@ -819,7 +819,7 @@ export default async function InternDetailPage({
                             logbookId={e.id}
                             currentUserId={session.user.id}
                             canManageAll
-                            comments={(e as any).comments.map((c: any) => ({
+                            comments={e.comments.map((c) => ({
                               ...c,
                               author: authorMap.get(c.authorId),
                             }))}
@@ -1316,8 +1316,8 @@ function PersonalOverview({
   internship,
   entries,
 }: {
-  user: any;
-  internship: any;
+  user: User;
+  internship: Internship | null;
   entries: Array<{ date: Date; mood: number | null; hoursWorked: number }>;
 }) {
   const today = new Date();
@@ -1643,7 +1643,7 @@ function EvaluationsList({
   evaluations: Array<{
     id: string;
     type: string;
-    scores: any;
+    scores: unknown;
     strengths: string | null;
     improvements: string | null;
     overall: string | null;
@@ -1661,7 +1661,7 @@ function EvaluationsList({
         </div>
       ) : (
         evaluations.map((e) => {
-          const scores = (e.scores as Record<string, any>) ?? {};
+          const scores = (e.scores as Record<string, unknown> | null) ?? {};
           const passed = scores._passed === true;
           const passedField = scores._passed === false;
           const numericScores = Object.entries(scores).filter(([k]) => !k.startsWith("_"));

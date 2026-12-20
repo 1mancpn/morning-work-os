@@ -7,7 +7,7 @@ import { UserAvatar } from "@/components/common/user-avatar";
 import { StatusBadge } from "@/components/common/status-badge";
 import { SourceTag, dm } from "@/components/recruit/recruit-card-bits";
 import type { Recruit, UserLite } from "@/components/recruit/recruit-dialog";
-import { STATUS_META } from "@/lib/recruit-meta";
+import { STATUS_META } from "@/lib/recruit/meta";
 import { cn } from "@/lib/utils";
 
 const COLS = "sm:grid-cols-[1fr_150px_170px_140px_56px]";

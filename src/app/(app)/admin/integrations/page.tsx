@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/layout/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { TestIntegrationButton } from "@/components/test-integration-button";
+import { TestIntegrationButton } from "@/components/admin/test-integration-button";
 import {
   MessageSquare,
   Mail,

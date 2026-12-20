@@ -3,7 +3,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { auth } from "@/lib/auth";
-import { isTaskAssignee } from "@/lib/tasks";
+import { isTaskAssignee } from "@/lib/tasks/tasks";
 import { prisma } from "@/lib/prisma";
 
 export const runtime = "nodejs";

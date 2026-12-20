@@ -4,7 +4,7 @@ import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { actionSession } from "@/lib/auth-guard";
-import { isTaskAssignee } from "@/lib/tasks";
+import { isTaskAssignee } from "@/lib/tasks/tasks";
 
 // Team-side management of a task's customer-acceptance checklist + verdict.
 // Customers tick/verdict from a share link (see project-share.ts); these actions

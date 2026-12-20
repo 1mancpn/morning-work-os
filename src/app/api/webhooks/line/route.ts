@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { verifyLineSignature, linePush } from "@/lib/integrations/line";
 import { prisma } from "@/lib/prisma";
-import { isLineLinkCodeFresh, lineLinkAttemptsExceeded, recordLineLinkFailure } from "@/lib/line-link";
+import { isLineLinkCodeFresh, lineLinkAttemptsExceeded, recordLineLinkFailure } from "@/lib/integrations/line-link";
 
 export async function POST(req: Request) {
   const body = await req.text();

@@ -6,7 +6,7 @@ import { CalendarClock, MessageSquarePlus, Pencil, Check, X, Hash, Flag, LayoutG
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { cn, formatThaiDateShort } from "@/lib/utils";
-import { descToText } from "@/lib/desc-text";
+import { descToText } from "@/lib/tasks/desc-text";
 import { shareSetTaskStatus, shareAddComment, shareEditTaskDetails, shareSetTaskReview, shareSetReviewItem } from "@/lib/actions/project-share";
 import { ShareDescription, STATUS, STATUS_ORDER, PRIORITY } from "@/components/share/share-bits";
 import type { ShareTask } from "@/components/share/share-types";

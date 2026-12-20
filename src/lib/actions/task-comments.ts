@@ -6,8 +6,8 @@ import { randomUUID } from "node:crypto";
 import { prisma } from "@/lib/prisma";
 import { actionSession } from "@/lib/auth-guard";
 import { sendMail } from "@/lib/integrations/mail";
-import { getProjectAccess } from "@/lib/project-access";
-import { isTaskAssignee } from "@/lib/tasks";
+import { getProjectAccess } from "@/lib/projects/access";
+import { isTaskAssignee } from "@/lib/tasks/tasks";
 import { APP_URL } from "@/lib/site-config";
 
 // สมาชิกโปรเจกต์ที่มีสิทธิ์ task.edit ก็คอมเมนต์ได้ (นอกจาก assignee/creator/admin)

@@ -1,9 +1,9 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { PageHeader } from "@/components/page-header";
-import { CreateTaskDialog } from "@/components/create-task-dialog";
-import { TasksView } from "@/components/tasks-view";
-import { sortSmart, myTasksWhere } from "@/lib/tasks";
+import { PageHeader } from "@/components/layout/page-header";
+import { CreateTaskDialog } from "@/components/tasks/create-task-dialog";
+import { TasksView } from "@/components/tasks/tasks-view";
+import { sortSmart, myTasksWhere } from "@/lib/tasks/tasks";
 
 export default async function TasksPage() {
   const session = await auth();

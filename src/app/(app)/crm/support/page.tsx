@@ -1,8 +1,8 @@
 import { auth } from "@/lib/auth";
-import { canAccessCrm } from "@/lib/crm-access";
+import { canAccessCrm } from "@/lib/crm/access";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/layout/page-header";
 import { SupportManager } from "@/components/crm/support/support-manager";
 
 export default async function SupportPage({ searchParams }: { searchParams: Promise<{ view?: string }> }) {

@@ -1,8 +1,8 @@
 import { auth } from "@/lib/auth";
-import { canAccessCrm } from "@/lib/crm-access";
+import { canAccessCrm } from "@/lib/crm/access";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/layout/page-header";
 import { DealManager } from "@/components/crm/deals/deal-manager";
 
 export default async function DealsPage({ searchParams }: { searchParams: Promise<{ view?: string }> }) {

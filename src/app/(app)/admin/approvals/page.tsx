@@ -3,7 +3,7 @@ import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { internPrisma } from "@/lib/intern-prisma";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/layout/page-header";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ApprovalsInbox } from "@/components/admin/approvals-inbox";
 import { HourglassIcon, UserCheck2, Plane, BookOpenCheck, ArrowRight, GraduationCap } from "lucide-react";

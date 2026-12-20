@@ -5,8 +5,8 @@ import { revalidatePath } from "next/cache";
 import { internPrisma as prisma } from "@/lib/intern-prisma";
 import { actionSession } from "@/lib/auth-guard";
 import { linePush } from "@/lib/integrations/line";
-import { resolveInternUserId } from "@/lib/intern-user-resolver";
-import { descToText } from "@/lib/desc-text";
+import { resolveInternUserId } from "@/lib/internship/user-resolver";
+import { descToText } from "@/lib/tasks/desc-text";
 
 import { HR_EMAILS } from "@/lib/site-config";
 

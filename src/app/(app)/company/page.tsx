@@ -1,6 +1,6 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/layout/page-header";
 import { CompanyGoalsBoard } from "@/components/company/company-goals-board";
 import { AnnouncementsList } from "@/components/company/announcements-list";
 import { markAllAnnouncementsRead } from "@/lib/actions/company-read";

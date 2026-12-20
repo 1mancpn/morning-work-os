@@ -5,10 +5,10 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { actionSession } from "@/lib/auth-guard";
 import { ProjectStatus } from "@prisma/client";
-import { canManageBoards } from "@/lib/board-access";
-import { DEFAULT_BOARD_SEED } from "@/lib/boards";
-import { notifyProjectSelection } from "@/lib/notify-project";
-import { getProjectAccess, ALL_CAPS, DEFAULT_MEMBER_CAPS, type ProjectCap } from "@/lib/project-access";
+import { canManageBoards } from "@/lib/projects/board-access";
+import { DEFAULT_BOARD_SEED } from "@/lib/projects/boards";
+import { notifyProjectSelection } from "@/lib/projects/notify";
+import { getProjectAccess, ALL_CAPS, DEFAULT_MEMBER_CAPS, type ProjectCap } from "@/lib/projects/access";
 
 async function requireAdmin() {
   const session = await actionSession();
@@ -104,7 +104,7 @@ export async function setProjectPhase(projectId: string, phase: "DEV" | "GOLIVE"
   if (!session?.user) throw new Error("Unauthorized");
   if (!(await canEditProject(projectId, session.user.id, session.user.role))) throw new Error("Forbidden");
   if (!["DEV", "GOLIVE", "MA"].includes(phase)) throw new Error("Invalid phase");
-  // goLiveAt is only a fallback stamp for projects with no Go-Live task (see @/lib/golive).
+  // goLiveAt is only a fallback stamp for projects with no Go-Live task (see @/lib/projects/golive).
   // Stamp it the first time it reaches Go-live; clear it if the project drops back to DEV,
   // so a temporary GOLIVE toggle doesn't leave a stale "went live" timestamp behind.
   const cur = await prisma.project.findUnique({ where: { id: projectId }, select: { goLiveAt: true } });

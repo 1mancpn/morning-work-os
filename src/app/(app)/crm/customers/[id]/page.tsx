@@ -1,5 +1,5 @@
 import { auth } from "@/lib/auth";
-import { canAccessCrm } from "@/lib/crm-access";
+import { canAccessCrm } from "@/lib/crm/access";
 import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
 import {
@@ -105,25 +105,6 @@ export default async function CrmCustomerDetailPage({ params }: { params: Promis
     body: a.body,
     createdAt: a.createdAt.toISOString(),
   }));
-
-  const Field = ({ icon, label, children }: { icon: React.ReactNode; label: string; children: React.ReactNode }) => (
-    <div className="flex items-start gap-2">
-      <span className="mt-0.5 text-muted-foreground">{icon}</span>
-      <div className="min-w-0">
-        <div className="text-[11px] text-muted-foreground">{label}</div>
-        <div className="text-sm text-foreground break-words">{children}</div>
-      </div>
-    </div>
-  );
-
-  const SectionCard = ({ title, icon, count, children }: { title: string; icon: React.ReactNode; count?: number; children: React.ReactNode }) => (
-    <section className="rounded-2xl border border-tint/10 bg-card/60 p-4">
-      <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-foreground">
-        {icon} {title}{typeof count === "number" && <span className="text-xs font-normal text-muted-foreground">({count})</span>}
-      </h2>
-      {children}
-    </section>
-  );
 
   return (
     <div className="space-y-6">
@@ -262,5 +243,29 @@ export default async function CrmCustomerDetailPage({ params }: { params: Promis
         </SectionCard>
       </div>
     </div>
+  );
+}
+
+// Small layout pieces, kept outside the page so React doesn't recreate them on each render.
+function Field({ icon, label, children }: { icon: React.ReactNode; label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-start gap-2">
+      <span className="mt-0.5 text-muted-foreground">{icon}</span>
+      <div className="min-w-0">
+        <div className="text-[11px] text-muted-foreground">{label}</div>
+        <div className="text-sm text-foreground break-words">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+function SectionCard({ title, icon, count, children }: { title: string; icon: React.ReactNode; count?: number; children: React.ReactNode }) {
+  return (
+    <section className="rounded-2xl border border-tint/10 bg-card/60 p-4">
+      <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-foreground">
+        {icon} {title}{typeof count === "number" && <span className="text-xs font-normal text-muted-foreground">({count})</span>}
+      </h2>
+      {children}
+    </section>
   );
 }

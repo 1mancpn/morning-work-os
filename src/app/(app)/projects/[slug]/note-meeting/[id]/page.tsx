@@ -1,8 +1,8 @@
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { canSeeTab, getEffectiveCaps } from "@/lib/project-caps";
-import { MeetingNotePage } from "@/components/meeting-note-page";
+import { canSeeTab, getEffectiveCaps } from "@/lib/projects/caps";
+import { MeetingNotePage } from "@/components/projects/meeting-note-page";
 
 // Concrete route — takes precedence over the sibling [[...section]] catch-all.
 // Full-page view/edit of one "ประชุม" note entry (stored in the project notes blob).

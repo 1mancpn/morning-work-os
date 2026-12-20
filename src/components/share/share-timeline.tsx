@@ -3,7 +3,7 @@
 import { useMemo, useRef, useEffect, useState } from "react";
 import { format, startOfMonth, addMonths, differenceInCalendarMonths, differenceInCalendarDays } from "date-fns";
 import { cn, formatThaiDateShort } from "@/lib/utils";
-import { descToText } from "@/lib/desc-text";
+import { descToText } from "@/lib/tasks/desc-text";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Clock } from "lucide-react";
 import type { ShareTask } from "@/components/share/share-types";

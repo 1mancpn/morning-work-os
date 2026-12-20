@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { createHoliday, deleteHoliday } from "@/lib/actions/holidays";
-import { DatePicker } from "@/components/date-picker";
+import { DatePicker } from "@/components/common/date-picker";
 import { toast } from "sonner";
 import { formatThaiDate } from "@/lib/utils";
 

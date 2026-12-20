@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { DatePicker } from "@/components/date-picker";
+import { DatePicker } from "@/components/common/date-picker";
 import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
@@ -19,7 +19,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { CalendarDays, Plus, Repeat, Search, Sparkles, Trash2 } from "lucide-react";
+import { Plus, Repeat, Search, Sparkles, Trash2 } from "lucide-react";
 import { createInternHoliday, deleteInternHoliday } from "@/lib/actions/internship-admin";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";

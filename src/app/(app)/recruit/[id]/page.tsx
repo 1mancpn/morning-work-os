@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { RecruitBackButton, RecruitDeleteButton } from "@/components/recruit/recruit-detail-actions";
 import { RecruitAttachments } from "@/components/recruit/recruit-attachments";
 import { InlineText, InlineTextarea, InlineStatus, InlineSource, InlineDate, InlineUser } from "@/components/recruit/recruit-inline";
-import { STATUS_META, sourceDot } from "@/lib/recruit-meta";
+import { STATUS_META, sourceDot } from "@/lib/recruit/meta";
 import { cn, formatTime } from "@/lib/utils";
 
 // "25 พ.ค. 69"

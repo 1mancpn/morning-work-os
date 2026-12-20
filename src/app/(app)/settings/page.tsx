@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { isLineLinkCodeFresh, issueLineLinkCode } from "@/lib/line-link";
-import { PageHeader } from "@/components/page-header";
+import { isLineLinkCodeFresh, issueLineLinkCode } from "@/lib/integrations/line-link";
+import { PageHeader } from "@/components/layout/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";

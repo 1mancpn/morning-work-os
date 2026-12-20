@@ -4,8 +4,8 @@ import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { MessageSquare, Send, Paperclip, Trash2, FileText, X, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { MentionTextarea, type MentionPerson } from "@/components/mention-textarea";
-import { ZoomableImage } from "@/components/zoomable-image";
+import { MentionTextarea, type MentionPerson } from "@/components/common/mention-textarea";
+import { ZoomableImage } from "@/components/common/zoomable-image";
 import { addContentComment, deleteContentComment } from "@/lib/actions/content";
 import { toast } from "sonner";
 

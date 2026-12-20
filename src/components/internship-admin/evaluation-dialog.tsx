@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/select";
 import { Plus, Star, Save } from "lucide-react";
 import { upsertEvaluation } from "@/lib/actions/intern-evaluations";
-import { EVALUATION_CATEGORIES } from "@/lib/evaluation-categories";
+import { EVALUATION_CATEGORIES } from "@/lib/internship/evaluation-categories";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 

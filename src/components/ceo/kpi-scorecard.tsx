@@ -66,7 +66,6 @@ export function KpiScorecard({
   editHref,
   currentWindow,
   basePath,
-  windowLabel,
 }: {
   rows: KpiScoreRow[];
   summary: KpiSummaryMeta;

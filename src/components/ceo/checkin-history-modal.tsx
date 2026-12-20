@@ -4,9 +4,9 @@ import { useState, useMemo } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sunrise, Moon, ClipboardList, FileText, AlertTriangle, History, MapPin } from "lucide-react";
-import { WorkLocationBadge } from "@/components/checkin-form";
+import { WorkLocationBadge } from "@/components/checkin/checkin-form";
 import { cn, formatThaiDate, formatTime } from "@/lib/utils";
-import { nearestOffice, formatDistance } from "@/lib/geofence";
+import { nearestOffice, formatDistance } from "@/lib/checkin/geofence";
 
 export type CheckinHist = {
   id: string;

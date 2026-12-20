@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { internPrisma as prisma } from "@/lib/intern-prisma";
 import { actionSession } from "@/lib/auth-guard";
 import { EvaluationType } from ".prisma/intern-client";
-import { resolveInternUserId } from "@/lib/intern-user-resolver";
+import { resolveInternUserId } from "@/lib/internship/user-resolver";
 
 const upsertSchema = z.object({
   id: z.string().optional(),

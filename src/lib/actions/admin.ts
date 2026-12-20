@@ -259,7 +259,7 @@ export async function updateUserProfile(userId: string, input: { lineUserId?: st
     },
   });
   await prisma.auditLog.create({
-    data: { userId: admin.id, action: "admin.user.profile_update", entity: "user", entityId: userId, metadata: input as any },
+    data: { userId: admin.id, action: "admin.user.profile_update", entity: "user", entityId: userId, metadata: { ...input } },
   });
   revalidatePath("/ceo/teams");
   revalidatePath(`/ceo/people/${userId}`);

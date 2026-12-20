@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
-import { canAccessCrm } from "@/lib/crm-access";
+import { canAccessCrm } from "@/lib/crm/access";
 import { prisma } from "@/lib/prisma";
 import { CrmDocPrint, serializePrintDoc } from "@/components/crm/documents/crm-doc-print";
 import { DocPrintButton } from "@/components/crm/documents/doc-print-button";

@@ -1,8 +1,8 @@
 import { auth } from "@/lib/auth";
-import { PageHeader } from "@/components/page-header";
-import { getMyProjects, getGoLiveStats } from "@/lib/projects";
-import { ProjectsGrid } from "@/components/projects-grid";
-import { GoLiveStatsBar } from "@/components/golive-stats-bar";
+import { PageHeader } from "@/components/layout/page-header";
+import { getMyProjects, getGoLiveStats } from "@/lib/projects/projects";
+import { ProjectsGrid } from "@/components/projects/projects-grid";
+import { GoLiveStatsBar } from "@/components/projects/golive-stats-bar";
 import { FolderKanban } from "lucide-react";
 
 export default async function MyProjectsPage() {

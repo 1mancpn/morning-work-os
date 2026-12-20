@@ -57,7 +57,7 @@ export function TeamsDirectory({
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    let out = q
+    const out = q
       ? teams.filter((t) =>
           [t.name, t.slug, t.description, t.manager?.name, t.manager?.email]
             .filter(Boolean)

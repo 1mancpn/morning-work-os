@@ -12,11 +12,11 @@ import { ContentDrafts } from "@/components/content/content-drafts";
 import { ContentChecklist } from "@/components/content/content-checklist";
 import { ContentComments } from "@/components/content/content-comments";
 import { InlineText, InlineTextarea, InlineStatus, InlineDate, InlineChannel, InlineUser } from "@/components/content/content-inline";
-import { parseTeamIds, sortTeamFirst } from "@/lib/content-team";
+import { parseTeamIds, sortTeamFirst } from "@/lib/content/team";
 import { ContentNoteEditor } from "@/components/content/content-note-editor";
 import { PublishPanel } from "@/components/content/publish-panel";
-import { selectPostImages, checklistStatus } from "@/lib/content-publish";
-import { PLATFORM_LABEL, STATUS_META } from "@/lib/content-meta";
+import { selectPostImages, checklistStatus } from "@/lib/content/publish";
+import { PLATFORM_LABEL, STATUS_META } from "@/lib/content/meta";
 import { cn, formatTime } from "@/lib/utils";
 
 type FbGroupRow = { name: string; url: string };

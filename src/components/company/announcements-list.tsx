@@ -8,7 +8,7 @@ import { Pin, Trash2, Megaphone } from "lucide-react";
 import { deleteAnnouncement } from "@/lib/actions/announcements";
 import { toast } from "sonner";
 import { formatThaiDate, formatTime, cn } from "@/lib/utils";
-import { RichText } from "@/components/rich-text";
+import { RichText } from "@/components/common/rich-text";
 import type { Announcement } from "@prisma/client";
 
 export function AnnouncementsList({

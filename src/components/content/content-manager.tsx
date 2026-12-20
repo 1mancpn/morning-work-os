@@ -15,7 +15,7 @@ import { ContentListView } from "@/components/content/content-list-view";
 import { ContentKanbanView } from "@/components/content/content-kanban-view";
 import { ContentCalendarView } from "@/components/content/content-calendar-view";
 import { updateContent, deleteContent } from "@/lib/actions/content";
-import { STATUS_META, STATUS_ORDER, PLATFORM_LABEL } from "@/lib/content-meta";
+import { STATUS_META, STATUS_ORDER, PLATFORM_LABEL } from "@/lib/content/meta";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 

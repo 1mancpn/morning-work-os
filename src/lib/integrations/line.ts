@@ -1,3 +1,5 @@
+import { createHmac, timingSafeEqual } from "crypto";
+
 const LINE_API = "https://api.line.me/v2/bot";
 
 // Kill-switch: by default the system does NOT send LINE to employees anymore
@@ -67,7 +69,8 @@ export async function lineFlex(
 export function verifyLineSignature(body: string, signature: string) {
   const secret = process.env.LINE_CHANNEL_SECRET;
   if (!secret) return false;
-  const crypto = require("crypto");
-  const hash = crypto.createHmac("sha256", secret).update(body).digest("base64");
-  return hash === signature;
+  const expected = Buffer.from(createHmac("sha256", secret).update(body).digest("base64"));
+  const given = Buffer.from(signature ?? "");
+  // constant-time compare so the signature can't be guessed byte by byte
+  return expected.length === given.length && timingSafeEqual(expected, given);
 }

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Layers, ExternalLink, Lock, KeyRound, Eye, EyeOff, Copy, Check, Timer, Rocket } from "lucide-react";
 import { cn, formatThaiDate } from "@/lib/utils";
-import type { ShareSysInfoPublic } from "@/lib/share-system-info";
+import type { ShareSysInfoPublic } from "@/lib/projects/share-system-info";
 import { TechChip } from "@/components/share/tech-icons";
 
 type RevealedCred = { id: string; label: string; username: string; password: string };

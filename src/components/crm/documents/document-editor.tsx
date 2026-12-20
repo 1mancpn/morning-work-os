@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { DatePicker } from "@/components/date-picker";
+import { DatePicker } from "@/components/common/date-picker";
 import { DOC_TYPE_META, DOC_TYPE_ORDER } from "@/lib/crm/crm-meta";
 import { computeDocTotals, formatAmount, type VatMode } from "@/lib/crm/money";
 import { bahtText } from "@/lib/crm/baht-text";

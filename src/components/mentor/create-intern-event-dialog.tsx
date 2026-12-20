@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { DateTimePicker } from "@/components/datetime-picker";
+import { DateTimePicker } from "@/components/common/datetime-picker";
 import { Plus } from "lucide-react";
 import { createInternEvent } from "@/lib/actions/mentor-actions";
 import { toast } from "sonner";

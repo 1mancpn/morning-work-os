@@ -3,12 +3,12 @@
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
-import { workdayRange } from "@/lib/workday";
+import { workdayRange } from "@/lib/checkin/workday";
 import { prisma } from "@/lib/prisma";
 import { actionSession } from "@/lib/auth-guard";
 import { CheckInType, WorkLocation } from "@prisma/client";
-import { nearestOffice, formatDistance } from "@/lib/geofence";
-import { clientIpFromHeaders } from "@/lib/office-network";
+import { nearestOffice, formatDistance } from "@/lib/checkin/geofence";
+import { clientIpFromHeaders } from "@/lib/checkin/office-network";
 
 const schema = z.object({
   type: z.nativeEnum(CheckInType),
@@ -28,7 +28,7 @@ const schema = z.object({
 /**
  * Submit a check-in. Hard limit: one submission per (user, type, workday).
  * If already checked in today for this type → throw — no updates allowed.
- * The "workday" starts at 05:00 Asia/Bangkok (see src/lib/workday.ts), so an
+ * The "workday" starts at 05:00 Asia/Bangkok (see src/lib/checkin/workday.ts), so an
  * EVENING check-out done after midnight still counts for the previous day up
  * until ตี5 (05:00); from 05:00 onward it's a new day.
  *
@@ -40,7 +40,7 @@ export async function submitCheckIn(input: unknown) {
   if (!session?.user) throw new Error("Unauthorized");
   const data = schema.parse(input);
 
-  // วันทำงานเริ่มตี5 — เช็คเอาท์เย็นหลังเที่ยงคืนถึงตี5 ยังนับเป็นวันเดิม (ดู src/lib/workday.ts)
+  // วันทำงานเริ่มตี5 — เช็คเอาท์เย็นหลังเที่ยงคืนถึงตี5 ยังนับเป็นวันเดิม (ดู src/lib/checkin/workday.ts)
   const { start: dayStart, end: dayEnd } = workdayRange();
 
   const todays = await prisma.checkIn.findMany({

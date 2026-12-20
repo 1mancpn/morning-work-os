@@ -43,5 +43,3 @@ export const INTERN_APP_URL = (process.env.INTERN_APP_URL || APP_URL).replace(/\
 export const LINE_OA_ID = process.env.NEXT_PUBLIC_LINE_OA_ID || "";
 export const LINE_OA_NAME = process.env.NEXT_PUBLIC_LINE_OA_NAME || "LINE Official Account";
 
-/** Example Jira site shown in the Jira settings form. */
-export const JIRA_SITE_EXAMPLE = process.env.NEXT_PUBLIC_JIRA_SITE || "your-team.atlassian.net";

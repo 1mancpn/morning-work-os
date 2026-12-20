@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/layout/page-header";
 import { RecruitManager } from "@/components/recruit/recruit-manager";
 
 export default async function RecruitPage({ searchParams }: { searchParams: Promise<{ view?: string }> }) {

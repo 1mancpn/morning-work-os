@@ -3,7 +3,7 @@
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Paperclip, Upload, FileText, Trash2, Download, Loader2 } from "lucide-react";
-import { ImageLightbox } from "@/components/image-lightbox";
+import { ImageLightbox } from "@/components/common/image-lightbox";
 import { deleteRecruitAttachment } from "@/lib/actions/recruit";
 import { toast } from "sonner";
 

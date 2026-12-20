@@ -8,11 +8,11 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { DateTimePicker } from "@/components/datetime-picker";
+import { DateTimePicker } from "@/components/common/datetime-picker";
 import { PlatformIcon } from "@/components/content/platform-icon";
 import { UserPicker } from "@/components/content/content-inline";
 import { createContent, updateContent } from "@/lib/actions/content";
-import { STATUS_META, STATUS_ORDER, PLATFORM_LABEL } from "@/lib/content-meta";
+import { STATUS_META, STATUS_ORDER, PLATFORM_LABEL } from "@/lib/content/meta";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 

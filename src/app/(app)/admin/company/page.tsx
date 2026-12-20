@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/layout/page-header";
 import { OptionsManager } from "@/components/admin/options-manager";
 import { HolidayManager } from "@/components/admin/holiday-manager";
 import { KpiTargetForm } from "@/components/ceo/kpi-target-form";

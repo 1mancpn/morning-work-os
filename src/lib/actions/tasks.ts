@@ -5,12 +5,12 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { actionSession } from "@/lib/auth-guard";
 import { TaskStatus, TaskPriority, TaskSource } from "@prisma/client";
-import { resolveBoardColumns, statusForStage, stageForStatus } from "@/lib/boards";
+import { resolveBoardColumns, statusForStage, stageForStatus } from "@/lib/projects/boards";
 import { linePush } from "@/lib/integrations/line";
 import { formatThaiDate, formatTime } from "@/lib/utils";
-import { emailTaskWatchers } from "@/lib/task-mail";
-import { getProjectAccess, type ProjectCap } from "@/lib/project-access";
-import { isTaskAssignee } from "@/lib/tasks";
+import { emailTaskWatchers } from "@/lib/tasks/mail";
+import { getProjectAccess, type ProjectCap } from "@/lib/projects/access";
+import { isTaskAssignee } from "@/lib/tasks/tasks";
 import { APP_URL, isHrEmail } from "@/lib/site-config";
 
 // สิทธิ์แก้การ์ด (additive): เป็น assignee เอง, หรือ admin, หรือสมาชิกโปรเจกต์ที่มี capability ที่ต้องการ.

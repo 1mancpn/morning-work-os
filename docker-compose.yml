@@ -1,7 +1,9 @@
 name: morning
 
 # Self-contained setup: app + Postgres + Redis. Settings come from .env (see .env.example).
-# The intern module needs a second database (INTERN_DATABASE_URL); the bundled Postgres can host it.
+# Full guide: docs/INSTALL.md (English) or docs/INSTALL.th.md (ไทย).
+# The bundled Postgres creates two databases on first start: "morning" (main) and
+# "morning_intern" (Internship module), see docker/postgres-init/.
 
 networks:
   internal:
@@ -20,6 +22,7 @@ services:
       POSTGRES_DB: morning
     volumes:
       - db:/var/lib/postgresql/data
+      - ./docker/postgres-init:/docker-entrypoint-initdb.d:ro
     networks: [internal]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U morning -d morning"]
@@ -45,7 +48,6 @@ services:
         NEXT_PUBLIC_APP_NAME: ${NEXT_PUBLIC_APP_NAME:-}
         NEXT_PUBLIC_ALLOWED_EMAIL_DOMAIN: ${NEXT_PUBLIC_ALLOWED_EMAIL_DOMAIN:-}
         NEXT_PUBLIC_HR_EMAILS: ${NEXT_PUBLIC_HR_EMAILS:-}
-        NEXT_PUBLIC_JIRA_SITE: ${NEXT_PUBLIC_JIRA_SITE:-}
         NEXT_PUBLIC_LIFF_ID: ${NEXT_PUBLIC_LIFF_ID:-}
         NEXT_PUBLIC_LINE_OA_ID: ${NEXT_PUBLIC_LINE_OA_ID:-}
         NEXT_PUBLIC_LINE_OA_NAME: ${NEXT_PUBLIC_LINE_OA_NAME:-}

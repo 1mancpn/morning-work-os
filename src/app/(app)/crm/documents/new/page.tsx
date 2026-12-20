@@ -1,8 +1,8 @@
 import { auth } from "@/lib/auth";
-import { canAccessCrm } from "@/lib/crm-access";
+import { canAccessCrm } from "@/lib/crm/access";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/layout/page-header";
 import { DocumentEditor, type EditorDefaults } from "@/components/crm/documents/document-editor";
 import { DOC_TYPE_ORDER } from "@/lib/crm/crm-meta";
 import type { DocType } from "@prisma/client";

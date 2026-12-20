@@ -1,5 +1,5 @@
 import { requireActiveUser } from "@/lib/auth-guard";
-import { TaskDetailView } from "@/components/task-detail-view";
+import { TaskDetailView } from "@/components/tasks/task-detail-view";
 
 // Dynamic: the wrapper itself reads no dynamic API (auth lives inside
 // TaskDetailView), so Next would otherwise treat this route as static and skip the

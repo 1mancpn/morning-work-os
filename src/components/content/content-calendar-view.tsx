@@ -5,7 +5,7 @@ import { MonthCalendar } from "@/components/common/month-calendar";
 import { PlatformIcon } from "@/components/content/platform-icon";
 import { calDate } from "@/components/content/content-card-bits";
 import type { Content } from "@/components/content/content-dialog";
-import { STATUS_META } from "@/lib/content-meta";
+import { STATUS_META } from "@/lib/content/meta";
 import { cn } from "@/lib/utils";
 
 export function ContentCalendarView({ items, onCreateOn }: { items: Content[]; onCreateOn: (d: Date) => void }) {

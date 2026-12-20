@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { DateTimePicker } from "@/components/datetime-picker";
+import { DateTimePicker } from "@/components/common/datetime-picker";
 import { Plus } from "lucide-react";
 import { createOrgEvent } from "@/lib/actions/internship-admin";
 import { toast } from "sonner";

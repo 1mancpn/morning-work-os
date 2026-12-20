@@ -7,7 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { actionSession } from "@/lib/auth-guard";
 import { encryptMeta, encryptSecret, decryptSecret, hashPin, verifyPin, randomSaltB64 } from "@/lib/vault-crypto";
 import { parseStore, serializeStore, type VaultStore, type ClientVaultEntry } from "@/lib/vault";
-import { getProjectAccess } from "@/lib/project-access";
+import { getProjectAccess } from "@/lib/projects/access";
 
 async function gate(projectId: string) {
   const session = await actionSession();

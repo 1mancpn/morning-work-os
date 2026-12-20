@@ -1,9 +1,9 @@
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/layout/page-header";
 import { ContentManager } from "@/components/content/content-manager";
-import { parseTeamIds, sortTeamFirst } from "@/lib/content-team";
+import { parseTeamIds, sortTeamFirst } from "@/lib/content/team";
 
 export default async function ContentPage({ searchParams }: { searchParams: Promise<{ view?: string; status?: string; page?: string; platform?: string }> }) {
   const session = await auth();

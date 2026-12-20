@@ -46,7 +46,7 @@ redirect URI อิงจาก `NEXTAUTH_URL`/`APP_URL` (ดีฟอลต์ 
 - Page token ที่ได้จาก long-lived user token แทบไม่หมดอายุ (จนกว่าจะถอนสิทธิ์/เปลี่ยนรหัส)
   ถ้าโพสต์เริ่มล้มเหลวเพราะ token หมดอายุ → กด **เชื่อม Facebook** ใหม่
 - โพสต์ล้มเหลว: ระบบหยุด auto-retry และโชว์ error บนการ์ด ให้แก้แล้วตั้งเวลาใหม่
-- ไฟล์ที่เกี่ยวข้อง: `src/lib/integrations/facebook.ts`, `src/lib/content-publish.ts`,
+- ไฟล์ที่เกี่ยวข้อง: `src/lib/integrations/facebook.ts`, `src/lib/content/publish.ts`,
   `src/lib/actions/content-social.ts`, `src/app/api/integrations/facebook/*`,
   `src/app/api/cron/publish-facebook/route.ts`, `src/components/content/{facebook-connect,publish-panel}.tsx`
 - host crontab: `*/10 * * * * morning-cron publish-facebook` (เพิ่มไว้แล้ว)

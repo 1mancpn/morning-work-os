@@ -7,9 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { RichEditor } from "@/components/rich-editor";
+import { RichEditor } from "@/components/common/rich-editor";
 import { Checkbox } from "@/components/ui/checkbox";
-import { DatePicker } from "@/components/date-picker";
+import { DatePicker } from "@/components/common/date-picker";
 import { createAnnouncement } from "@/lib/actions/announcements";
 import { toast } from "sonner";
 

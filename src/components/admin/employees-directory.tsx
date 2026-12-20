@@ -28,7 +28,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { UserRowActions } from "@/components/admin/user-row-actions";
-import { cn, formatThaiDate } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import type { Role, UserStatus } from "@prisma/client";
 
 type Employee = {

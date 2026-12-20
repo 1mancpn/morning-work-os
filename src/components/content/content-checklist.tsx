@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Plus, ListChecks } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { ChecklistEditor, parseChecklist, checklistProgress, type ChecklistItem, type ChecklistMember } from "@/components/checklist-editor";
+import { ChecklistEditor, parseChecklist, checklistProgress, type ChecklistItem, type ChecklistMember } from "@/components/common/checklist-editor";
 import { setContentChecklist } from "@/lib/actions/content";
 import { toast } from "sonner";
 

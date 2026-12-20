@@ -7,7 +7,7 @@ import type { DocType, DocStatus } from "@prisma/client";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { DOC_TYPE_META, DOC_STATUS_META } from "@/lib/crm/crm-meta";
+import { DOC_STATUS_META } from "@/lib/crm/crm-meta";
 import {
   issueDocument,
   setDocStatus,

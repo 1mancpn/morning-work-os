@@ -1,5 +1,5 @@
 import { auth } from "@/lib/auth";
-import { PersonDetailView } from "@/components/person-detail-view";
+import { PersonDetailView } from "@/components/people/person-detail-view";
 import type { KpiWindow } from "@/lib/kpi";
 
 export default async function MePage({ searchParams }: { searchParams: Promise<{ window?: string }> }) {

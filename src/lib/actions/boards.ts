@@ -5,8 +5,8 @@ import { randomUUID } from "crypto";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { actionSession } from "@/lib/auth-guard";
-import { canManageBoards } from "@/lib/board-access";
-import { notifyProjectSelection } from "@/lib/notify-project";
+import { canManageBoards } from "@/lib/projects/board-access";
+import { notifyProjectSelection } from "@/lib/projects/notify";
 
 // Anyone allowed to manage this project's boards (see canManageBoards).
 async function requireBoardManager(projectId: string) {

@@ -2,7 +2,7 @@ import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/layout/page-header";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -10,9 +10,9 @@ import { startOfDay, subDays } from "date-fns";
 import { formatThaiDate, formatTime } from "@/lib/utils";
 import { ClipboardList, AlertTriangle, Sunrise, Moon, Users, Building2, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { WorkLocationBadge, CheckinMapLink } from "@/components/checkin-form";
-import { nearestOffice, formatDistance } from "@/lib/geofence";
-import { isOfficeIp } from "@/lib/office-network";
+import { WorkLocationBadge, CheckinMapLink } from "@/components/checkin/checkin-form";
+import { nearestOffice, formatDistance } from "@/lib/checkin/geofence";
+import { isOfficeIp } from "@/lib/checkin/office-network";
 import { ShieldAlert } from "lucide-react";
 
 const MOOD_EMOJI: Record<number, { emoji: string; label: string }> = {

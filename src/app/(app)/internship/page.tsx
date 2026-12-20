@@ -3,7 +3,7 @@ import Link from "next/link";
 import { internPrisma } from "@/lib/intern-prisma";
 import { differenceInCalendarDays, startOfDay, subDays, format } from "date-fns";
 import { th } from "date-fns/locale";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/layout/page-header";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";

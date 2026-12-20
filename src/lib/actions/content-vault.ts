@@ -11,7 +11,7 @@ import {
   serializeContentStore,
   type ContentVaultStore,
   type ClientChannelCred,
-} from "@/lib/content-vault";
+} from "@/lib/content/vault";
 
 // Exactly 6 digits.
 const PIN_RE = /^\d{6}$/;

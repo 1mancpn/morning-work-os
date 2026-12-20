@@ -6,7 +6,7 @@ import { safeRehypePlugins } from "@/lib/safe-markdown";
 import type { Components } from "react-markdown";
 import { Sparkles, AlertTriangle, Info, CheckCircle2, Pin } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { ZoomableImage } from "@/components/zoomable-image";
+import { ZoomableImage } from "@/components/common/zoomable-image";
 
 const CALLOUT_MAP: Record<string, { icon: React.ElementType; color: string }> = {
   "💡": { icon: Sparkles, color: "border-amber-500/30 bg-amber-500/[0.05] text-amber-700 dark:text-amber-100" },

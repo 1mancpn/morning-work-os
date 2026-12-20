@@ -1,6 +1,6 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { syncDirectoryPhotos } from "@/lib/google-directory";
+import { syncDirectoryPhotos } from "@/lib/integrations/google-directory";
 
 export async function POST() {
   const session = await auth();

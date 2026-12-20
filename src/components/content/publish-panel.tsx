@@ -6,7 +6,7 @@ import { Share2 as Facebook, Send, CalendarClock, Check, AlertTriangle, X, Copy,
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { DateTimePicker } from "@/components/datetime-picker";
+import { DateTimePicker } from "@/components/common/datetime-picker";
 import { publishContentNow, scheduleContentPublish, cancelScheduledPublish, updateContentCaption, updateContentFirstComment, updateContentShareGroups } from "@/lib/actions/content-social";
 import type { FbGroup } from "@/components/content/facebook-connect";
 import { cn } from "@/lib/utils";

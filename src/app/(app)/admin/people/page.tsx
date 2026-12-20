@@ -1,8 +1,8 @@
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { PageHeader } from "@/components/page-header";
-import { TabNav } from "@/components/tab-nav";
+import { PageHeader } from "@/components/layout/page-header";
+import { TabNav } from "@/components/layout/tab-nav";
 import { EmployeesView } from "@/components/admin/employees-view";
 import { TeamsView } from "@/components/admin/teams-view";
 import { SyncPhotosButton } from "@/components/admin/sync-photos-button";

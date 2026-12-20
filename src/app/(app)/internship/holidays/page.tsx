@@ -1,6 +1,6 @@
 import { requireActiveUser, ADMIN_ROLES } from "@/lib/auth-guard";
 import { internPrisma } from "@/lib/intern-prisma";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/layout/page-header";
 import { InternHolidayManager } from "@/components/internship/holiday-manager";
 
 export const dynamic = "force-dynamic";

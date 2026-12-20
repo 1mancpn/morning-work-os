@@ -4,7 +4,7 @@ import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
-import { issueLineLinkCode } from "@/lib/line-link";
+import { issueLineLinkCode } from "@/lib/integrations/line-link";
 import { linePush } from "@/lib/integrations/line";
 import { APP_URL } from "@/lib/site-config";
 

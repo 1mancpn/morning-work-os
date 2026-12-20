@@ -7,10 +7,10 @@ import { Pencil, Check, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { DateTimePicker } from "@/components/datetime-picker";
+import { DateTimePicker } from "@/components/common/datetime-picker";
 import { UserPicker } from "@/components/content/content-inline";
 import { updateRecruitField } from "@/lib/actions/recruit";
-import { STATUS_META, STATUS_ORDER, SOURCE_ORDER, SOURCE_LABEL, sourceDot } from "@/lib/recruit-meta";
+import { STATUS_META, STATUS_ORDER, SOURCE_ORDER, SOURCE_LABEL, sourceDot } from "@/lib/recruit/meta";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 

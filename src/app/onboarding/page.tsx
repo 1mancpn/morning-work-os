@@ -9,8 +9,8 @@ import { OnboardingProfileForm } from "@/components/onboarding/profile-form";
 import { LineLinkCard } from "@/components/onboarding/line-link-card";
 import { RequestApprovalButton } from "@/components/onboarding/request-approval-button";
 import { ApprovalWaiting } from "@/components/onboarding/waiting-state";
-import { isLineLinkCodeFresh, issueLineLinkCode } from "@/lib/line-link";
-import { Emoji } from "@/components/emoji";
+import { isLineLinkCodeFresh, issueLineLinkCode } from "@/lib/integrations/line-link";
+import { Emoji } from "@/components/common/emoji";
 
 export default async function OnboardingPage() {
   const session = await auth();
@@ -157,7 +157,6 @@ function Steps({ current, profileDone, lineDone }: { current: number; profileDon
 }
 
 function Section({
-  number,
   title,
   done,
   active,

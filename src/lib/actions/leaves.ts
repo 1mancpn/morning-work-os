@@ -4,7 +4,7 @@ import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { actionSession } from "@/lib/auth-guard";
-import { LeaveType, LeaveStatus } from "@prisma/client";
+import { LeaveType } from "@prisma/client";
 import { linePush } from "@/lib/integrations/line";
 import { APP_URL, HR_EMAILS as HR_EMAIL_SET } from "@/lib/site-config";
 

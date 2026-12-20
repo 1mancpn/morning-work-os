@@ -1,9 +1,9 @@
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { PageHeader } from "@/components/page-header";
-import { getProjectsOverview } from "@/lib/projects";
-import { ProjectOverviewCard } from "@/components/project-overview-card";
+import { PageHeader } from "@/components/layout/page-header";
+import { getProjectsOverview } from "@/lib/projects/projects";
+import { ProjectOverviewCard } from "@/components/projects/project-overview-card";
 import { CreateProjectDialog } from "@/components/admin/create-project-dialog";
 import { ProjectMembersDialog } from "@/components/admin/project-members-dialog";
 import { ProjectLogoDialog } from "@/components/admin/project-logo-dialog";

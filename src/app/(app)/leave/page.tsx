@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { PageHeader } from "@/components/page-header";
-import { TabNav } from "@/components/tab-nav";
+import { PageHeader } from "@/components/layout/page-header";
+import { TabNav } from "@/components/layout/tab-nav";
 import { LeaveForm } from "@/components/leave/leave-form";
 import { LeaveList } from "@/components/leave/leave-list";
 import { OvertimeForm } from "@/components/leave/overtime-form";

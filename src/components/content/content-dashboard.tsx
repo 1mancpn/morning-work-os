@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import type { ChannelPlatform, ContentStatus } from "@prisma/client";
 import { Check, Target, Send, Clock } from "lucide-react";
 import { PlatformIcon } from "@/components/content/platform-icon";
-import { PLATFORM_LABEL } from "@/lib/content-meta";
+import { PLATFORM_LABEL } from "@/lib/content/meta";
 import { setContentGoal } from "@/lib/actions/content";
 import { cn } from "@/lib/utils";
 import { startOfWeek, endOfWeek, format } from "date-fns";

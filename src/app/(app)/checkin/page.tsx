@@ -1,11 +1,11 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { workdayRange, WORKDAY_START_HOUR } from "@/lib/workday";
-import { PageHeader } from "@/components/page-header";
-import { CheckInForm, WorkLocationBadge, CheckinMapLink } from "@/components/checkin-form";
+import { workdayRange, WORKDAY_START_HOUR } from "@/lib/checkin/workday";
+import { PageHeader } from "@/components/layout/page-header";
+import { CheckInForm, WorkLocationBadge, CheckinMapLink } from "@/components/checkin/checkin-form";
 import { CheckinHistoryModal } from "@/components/ceo/checkin-history-modal";
-import { MOODS } from "@/lib/moods";
-import { Emoji } from "@/components/emoji";
+import { MOODS } from "@/lib/checkin/moods";
+import { Emoji } from "@/components/common/emoji";
 import { formatTime, formatThaiDate, cn } from "@/lib/utils";
 import { Sunrise, Moon, ClipboardList, FileText, LifeBuoy, Check, Clock } from "lucide-react";
 import type { CheckIn } from "@prisma/client";

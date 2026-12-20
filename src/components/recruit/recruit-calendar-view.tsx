@@ -3,7 +3,7 @@
 import { MonthCalendar } from "@/components/common/month-calendar";
 import { calDate } from "@/components/recruit/recruit-card-bits";
 import type { Recruit } from "@/components/recruit/recruit-dialog";
-import { STATUS_META, sourceDot } from "@/lib/recruit-meta";
+import { STATUS_META, sourceDot } from "@/lib/recruit/meta";
 import { cn } from "@/lib/utils";
 
 export function RecruitCalendarView({ items, onCreateOn, onEdit }: { items: Recruit[]; onCreateOn: (d: Date) => void; onEdit: (r: Recruit) => void }) {

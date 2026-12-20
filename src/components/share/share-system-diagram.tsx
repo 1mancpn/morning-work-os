@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { Users, Globe, MonitorSmartphone, Server, Database, Boxes, CreditCard, Sparkles, LayoutTemplate, Workflow } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { ShareSysInfoPublic } from "@/lib/share-system-info";
+import type { ShareSysInfoPublic } from "@/lib/projects/share-system-info";
 import { TechChip, type AnyIcon } from "@/components/share/tech-icons";
 import { DiagramNode, DiagramConn } from "@/components/share/share-diagram-parts";
 

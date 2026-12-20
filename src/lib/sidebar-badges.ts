@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { startOfDay, startOfWeek } from "date-fns";
 import type { Role } from "@prisma/client";
-import { getMentorInternshipIds } from "@/lib/mentor";
+import { getMentorInternshipIds } from "@/lib/internship/mentor";
 import { internPrisma } from "@/lib/intern-prisma";
 
 export type SidebarBadges = {

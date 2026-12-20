@@ -6,9 +6,9 @@ import { prisma } from "@/lib/prisma";
 import { actionSession } from "@/lib/auth-guard";
 import { redis } from "@/lib/redis";
 import { encrypt } from "@/lib/crypto";
-import { publishContentItem } from "@/lib/content-publish";
+import { publishContentItem } from "@/lib/content/publish";
 import type { FbPage } from "@/lib/integrations/facebook";
-import { requireContentOwner } from "@/lib/content-access";
+import { requireContentOwner } from "@/lib/content/access";
 
 async function requireUser() {
   const session = await actionSession();

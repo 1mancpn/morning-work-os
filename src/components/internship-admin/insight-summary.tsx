@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle2, AlertTriangle, Sparkles } from "lucide-react";
-import type { InternInsights } from "@/lib/intern-insights";
-import { VERDICT_META } from "@/lib/intern-insights";
+import type { InternInsights } from "@/lib/internship/insights";
+import { VERDICT_META } from "@/lib/internship/insights";
 import { cn } from "@/lib/utils";
 
 export function InsightSummary({ insights }: { insights: InternInsights }) {

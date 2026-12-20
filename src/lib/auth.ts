@@ -3,9 +3,9 @@ import Google from "next-auth/providers/google";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { prisma } from "@/lib/prisma";
 import type { Role, UserStatus } from "@prisma/client";
-import { issueLineLinkCode } from "@/lib/line-link";
+import { issueLineLinkCode } from "@/lib/integrations/line-link";
 import { ALLOWED_EMAIL_DOMAIN } from "@/lib/site-config";
-import { syncDirectoryPhotos, syncSingleUserPhoto, getAdminAccessToken } from "@/lib/google-directory";
+import { syncDirectoryPhotos, syncSingleUserPhoto, getAdminAccessToken } from "@/lib/integrations/google-directory";
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   adapter: PrismaAdapter(prisma),

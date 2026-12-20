@@ -13,7 +13,7 @@ import { RecruitListView } from "@/components/recruit/recruit-list-view";
 import { RecruitKanbanView } from "@/components/recruit/recruit-kanban-view";
 import { RecruitCalendarView } from "@/components/recruit/recruit-calendar-view";
 import { setRecruitStatus, deleteRecruit } from "@/lib/actions/recruit";
-import { STATUS_META, STATUS_ORDER, SOURCE_ORDER, SOURCE_LABEL, sourceDot } from "@/lib/recruit-meta";
+import { STATUS_META, STATUS_ORDER, SOURCE_ORDER, SOURCE_LABEL, sourceDot } from "@/lib/recruit/meta";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 

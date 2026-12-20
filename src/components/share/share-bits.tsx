@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Rocket, Wrench, Hammer, Sun, Moon } from "lucide-react";
-import { descToText, linkifyHtml } from "@/lib/desc-text";
+import { descToText, linkifyHtml } from "@/lib/tasks/desc-text";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { safeRehypePlugins } from "@/lib/safe-markdown";
-import { markdownImg } from "@/components/zoomable-image";
+import { markdownImg } from "@/components/common/zoomable-image";
 import { cn } from "@/lib/utils";
 
 // Shared status/priority/phase metadata + small presentational helpers for the

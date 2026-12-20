@@ -3,19 +3,13 @@
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Layers, Upload, Loader2, Trash2, Download, FileText, Plus, GripVertical } from "lucide-react";
-import { ZoomableImage } from "@/components/zoomable-image";
+import { ZoomableImage } from "@/components/common/zoomable-image";
 import { deleteContentAttachment, reorderContentDraft } from "@/lib/actions/content";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
 export type DraftFile = { id: string; url: string; name: string; isImage: boolean; isVideo: boolean; size: number | null; version: number | null; order: number; createdAt: string };
 
-function prettySize(n: number | null) {
-  if (!n) return "";
-  if (n < 1024) return `${n} B`;
-  if (n < 1024 * 1024) return `${(n / 1024).toFixed(0)} KB`;
-  return `${(n / 1024 / 1024).toFixed(1)} MB`;
-}
 const dt = (s: string) => new Intl.DateTimeFormat("th-TH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Bangkok" }).format(new Date(s));
 
 type Version = { version: number | null; files: DraftFile[]; createdAt: string };

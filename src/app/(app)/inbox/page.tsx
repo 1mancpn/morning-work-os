@@ -1,6 +1,6 @@
 import { requireActiveUser } from "@/lib/auth-guard";
-import { PageHeader } from "@/components/page-header";
-import { InboxView } from "@/components/inbox-view";
+import { PageHeader } from "@/components/layout/page-header";
+import { InboxView } from "@/components/inbox/inbox-view";
 
 export default async function InboxPage() {
   await requireActiveUser();

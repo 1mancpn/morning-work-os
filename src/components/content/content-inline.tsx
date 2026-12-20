@@ -2,16 +2,16 @@
 
 import { useState, useRef, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { AnchoredDropdown } from "@/components/anchored-dropdown";
+import { AnchoredDropdown } from "@/components/common/anchored-dropdown";
 import type { ChannelPlatform, ContentStatus } from "@prisma/client";
 import { Pencil, Check, X, ChevronDown, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { DateTimePicker } from "@/components/datetime-picker";
+import { DateTimePicker } from "@/components/common/datetime-picker";
 import { PlatformIcon } from "@/components/content/platform-icon";
 import { updateContentField } from "@/lib/actions/content";
-import { STATUS_META, STATUS_ORDER, PLATFORM_LABEL } from "@/lib/content-meta";
+import { STATUS_META, STATUS_ORDER, PLATFORM_LABEL } from "@/lib/content/meta";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 

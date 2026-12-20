@@ -5,8 +5,8 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { actionSession } from "@/lib/auth-guard";
 import { ChannelPlatform, ContentStatus } from "@prisma/client";
-import { STATUS_META } from "@/lib/content-meta";
-import { requireContentManager, requireContentOwner } from "@/lib/content-access";
+import { STATUS_META } from "@/lib/content/meta";
+import { requireContentManager, requireContentOwner } from "@/lib/content/access";
 
 async function requireUser() {
   const session = await actionSession();

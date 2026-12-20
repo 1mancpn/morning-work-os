@@ -7,7 +7,7 @@ import { KanbanBoard } from "@/components/common/kanban-board";
 import { UserAvatar } from "@/components/common/user-avatar";
 import { ChannelTag, DateChips } from "@/components/content/content-card-bits";
 import type { Content, UserLite } from "@/components/content/content-dialog";
-import { STATUS_META, STATUS_ORDER } from "@/lib/content-meta";
+import { STATUS_META, STATUS_ORDER } from "@/lib/content/meta";
 
 export function ContentKanbanView({ items, onMove, users }: { items: Content[]; onMove: (id: string, status: ContentStatus) => void; users: UserLite[] }) {
   const router = useRouter();

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { ShareMeetingNote } from "@/components/share-meeting-note";
+import { ShareMeetingNote } from "@/components/share/share-meeting-note";
 
 export const dynamic = "force-dynamic";
 

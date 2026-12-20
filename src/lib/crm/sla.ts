@@ -4,7 +4,7 @@
 
 import { addDays, setHours, setMinutes, setSeconds, setMilliseconds } from "date-fns";
 import { isWorkingDay } from "@/lib/notifications/should-notify";
-import { WORK_START_HOUR, WORK_END_HOUR } from "@/lib/workday";
+import { WORK_START_HOUR, WORK_END_HOUR } from "@/lib/checkin/workday";
 
 function atHour(d: Date, hour: number): Date {
   return setMilliseconds(setSeconds(setMinutes(setHours(d, hour), 0), 0), 0);

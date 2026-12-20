@@ -2,20 +2,20 @@ import { auth } from "@/lib/auth";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { ProjectBoards } from "@/components/project-boards";
-import { ProjectPhaseControl } from "@/components/project-phase-control";
-import { ProjectShareManager } from "@/components/project-share-manager";
-import { CreateTaskDialog } from "@/components/create-task-dialog";
+import { ProjectBoards } from "@/components/projects/project-boards";
+import { ProjectPhaseControl } from "@/components/projects/project-phase-control";
+import { ProjectShareManager } from "@/components/projects/project-share-manager";
+import { CreateTaskDialog } from "@/components/tasks/create-task-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { ChevronLeft, Crown, Calendar, Users, Rocket } from "lucide-react";
-import { sortSmart } from "@/lib/tasks";
-import { resolveGoLive } from "@/lib/golive";
+import { sortSmart } from "@/lib/tasks/tasks";
+import { resolveGoLive } from "@/lib/projects/golive";
 import { vaultClientView } from "@/lib/vault";
 import { formatThaiDate, cn } from "@/lib/utils";
-import { MemberAvatarStack } from "@/components/member-hover-list";
-import { buildAccess, canSeeTab } from "@/lib/project-caps";
+import { MemberAvatarStack } from "@/components/common/member-hover-list";
+import { buildAccess, canSeeTab } from "@/lib/projects/caps";
 import type { ProjectStatus } from "@prisma/client";
 
 const statusStyle: Record<ProjectStatus, string> = {
@@ -116,7 +116,7 @@ export default async function ProjectDetailPage({
   const done = tasks.filter((t) => t.status === "DONE").length;
   const progress = tasks.length > 0 ? Math.round((done / tasks.length) * 100) : 0;
   const accent = project.color ?? "#a1a1aa";
-  // Go-live tracked by the Go-Live task (see @/lib/golive), not the phase-stamp/endDate.
+  // Go-live tracked by the Go-Live task (see @/lib/projects/golive), not the phase-stamp/endDate.
   const goLive = resolveGoLive({ tasks, endDate: project.endDate, goLiveAt: project.goLiveAt });
 
   return (

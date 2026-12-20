@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { notificationHref } from "@/lib/notification-href";
-import { notificationKind } from "@/lib/notification-style";
+import { notificationHref } from "@/lib/notifications/href";
+import { notificationKind } from "@/lib/notifications/style";
 
 // Polled by the notification bell so new notifications appear without a full
 // page reload (the topbar lives in a layout that doesn't re-fetch on navigation).

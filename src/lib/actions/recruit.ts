@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { actionSession } from "@/lib/auth-guard";
 import { RecruitStatus } from "@prisma/client";
-import { SOURCE_ORDER, STATUS_META } from "@/lib/recruit-meta";
+import { SOURCE_ORDER, STATUS_META } from "@/lib/recruit/meta";
 
 // รับสมัครงานเป็นงานฝั่ง HR/ผู้บริหาร — จำกัดให้เฉพาะ CEO/ADMIN เขียนได้
 async function requireManager() {

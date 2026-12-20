@@ -1,5 +1,5 @@
 import { requireActiveUser } from "@/lib/auth-guard";
-import { TaskDetailView } from "@/components/task-detail-view";
+import { TaskDetailView } from "@/components/tasks/task-detail-view";
 
 // Dynamic: auth + canonical redirect live inside TaskDetailView, so force
 // per-request rendering (the wrapper reads no dynamic API itself).

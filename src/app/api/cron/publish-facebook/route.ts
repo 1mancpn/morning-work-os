@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { publishContentItem } from "@/lib/content-publish";
+import { publishContentItem } from "@/lib/content/publish";
 
 export const maxDuration = 180;
 export const dynamic = "force-dynamic";

@@ -1,11 +1,11 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { AppSidebar } from "@/components/app-sidebar";
-import { AppTopbar } from "@/components/app-topbar";
+import { AppSidebar } from "@/components/layout/app-sidebar";
+import { AppTopbar } from "@/components/layout/app-topbar";
 import { getSidebarBadges } from "@/lib/sidebar-badges";
-import { getMyProjectLinks } from "@/lib/projects";
-import { canAccessCrm } from "@/lib/crm-access";
+import { getMyProjectLinks } from "@/lib/projects/projects";
+import { canAccessCrm } from "@/lib/crm/access";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();

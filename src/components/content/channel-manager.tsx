@@ -11,8 +11,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { createPage, updatePage, deletePage, createChannel, updateChannel, deleteChannel } from "@/lib/actions/content";
 import { setContentVaultPin, verifyContentVaultPin, setChannelCred, revealChannelSecret } from "@/lib/actions/content-vault";
-import type { ClientChannelCred } from "@/lib/content-vault";
-import { PLATFORM_LABEL } from "@/lib/content-meta";
+import type { ClientChannelCred } from "@/lib/content/vault";
+import { PLATFORM_LABEL } from "@/lib/content/meta";
 import { PlatformIcon } from "@/components/content/platform-icon";
 import { FacebookChannelButton, FacebookPickDialog } from "@/components/content/facebook-connect";
 import { cn } from "@/lib/utils";
@@ -59,7 +59,7 @@ export function PagesManager({ pages, vault, fbPick, fbReady = false }: { pages:
       </div>
 
       {pages.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-tint/10 bg-tint/[0.02] py-12 text-center text-sm text-muted-foreground">ยังไม่มีเพจ — กด "เพิ่มเพจ" เพื่อเริ่ม</p>
+        <p className="rounded-xl border border-dashed border-tint/10 bg-tint/[0.02] py-12 text-center text-sm text-muted-foreground">ยังไม่มีเพจ — กด “เพิ่มเพจ” เพื่อเริ่ม</p>
       ) : (
         <div className="grid gap-3 lg:grid-cols-2">
           {pages.map((p) => (
@@ -390,7 +390,7 @@ function PageDialog({ state, onClose, pending, start, onDone }: { state: { open:
         <div className="space-y-2">
           <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="ชื่อเพจ / แบรนด์ เช่น 1ManCompany" autoFocus />
           <Textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} placeholder="หมายเหตุ (ไม่บังคับ)" />
-          {!state.editing && <p className="text-[11px] text-muted-foreground">บันทึกแล้วค่อยกด "เปลี่ยนโลโก้" ที่การ์ดเพจเพื่ออัปโหลดรูป</p>}
+          {!state.editing && <p className="text-[11px] text-muted-foreground">บันทึกแล้วค่อยกด “เปลี่ยนโลโก้” ที่การ์ดเพจเพื่ออัปโหลดรูป</p>}
         </div>
         <DialogFooter>
           <Button type="button" size="sm" variant="outline" onClick={onClose} disabled={pending}>ยกเลิก</Button>

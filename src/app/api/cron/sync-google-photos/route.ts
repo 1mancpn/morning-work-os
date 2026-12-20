@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getAdminAccessToken, syncDirectoryPhotos } from "@/lib/google-directory";
+import { getAdminAccessToken, syncDirectoryPhotos } from "@/lib/integrations/google-directory";
 
 export const maxDuration = 120;
 

@@ -1,6 +1,6 @@
 import { requireActiveUser, ADMIN_ROLES } from "@/lib/auth-guard";
 import { internPrisma } from "@/lib/intern-prisma";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/layout/page-header";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { formatThaiDate, formatTime } from "@/lib/utils";

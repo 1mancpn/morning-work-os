@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { internPrisma as prisma } from "@/lib/intern-prisma";
 import { actionSession } from "@/lib/auth-guard";
 import { linePush } from "@/lib/integrations/line";
-import { resolveInternUserId } from "@/lib/intern-user-resolver";
+import { resolveInternUserId } from "@/lib/internship/user-resolver";
 import { INTERN_APP_URL } from "@/lib/site-config";
 
 async function requireAdmin() {

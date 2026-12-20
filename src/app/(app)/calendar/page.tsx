@@ -1,6 +1,6 @@
 import { requireActiveUser } from "@/lib/auth-guard";
-import { PageHeader } from "@/components/page-header";
-import { CalendarView } from "@/components/calendar-view";
+import { PageHeader } from "@/components/layout/page-header";
+import { CalendarView } from "@/components/calendar/calendar-view";
 
 export default async function CalendarPage() {
   await requireActiveUser();
