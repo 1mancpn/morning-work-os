@@ -1,0 +1,1371 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  EMPLOYEE
+  MANAGER
+  CEO
+  ADMIN
+}
+
+enum UserStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  BLOCKED
+  DONE
+  CANCELLED
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum TaskSource {
+  MANUAL
+  JIRA
+  LARK
+  LINE
+  AI_SUGGESTED
+  RECURRING
+}
+
+// Standard discipline boards shared across every project.
+enum TaskBoard {
+  BA
+  DEV
+  OPS
+  TESTER
+  UX_UI
+}
+
+enum CheckInType {
+  MORNING
+  EVENING
+}
+
+enum WorkLocation {
+  ONSITE
+  WFH
+}
+
+enum NotificationChannel {
+  LINE
+  EMAIL
+  LARK
+  IN_APP
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+enum IntegrationProvider {
+  LINE
+  GMAIL
+  LARK
+  JIRA
+}
+
+enum ProjectStatus {
+  PLANNING
+  ACTIVE
+  PAUSED
+  COMPLETED
+  ARCHIVED
+}
+
+enum LeaveType {
+  VACATION
+  SICK
+  PERSONAL
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum GoalScope {
+  WEEKLY
+  MONTHLY
+  QUARTERLY
+}
+
+enum GoalStatus {
+  ACTIVE
+  ACHIEVED
+  MISSED
+  CANCELLED
+}
+
+model User {
+  id                      String            @id @default(cuid())
+  email                   String            @unique
+  emailVerified           DateTime?
+  name                    String?
+  image                   String?
+  role                    Role              @default(EMPLOYEE)
+  status                  UserStatus        @default(PENDING)
+  position                String?
+  department              String?
+  phone                   String?
+  employeeId              String?           @unique
+  birthday                DateTime?
+  startDate               DateTime?
+  bio                     String?
+  lineUserId              String?           @unique
+  lineLinkCode            String?           @unique
+  lineLinkedAt            DateTime?
+  jiraHost                String?
+  jiraEmail               String?
+  jiraToken               String?
+  jiraLinkedAt            DateTime?
+  jiraSyncedAt            DateTime?
+  timezone                String            @default("Asia/Bangkok")
+  themePreference         String            @default("dark")
+  active                  Boolean           @default(false)
+  approvalRequestedAt     DateTime?
+  approvedAt              DateTime?
+  rulesAcceptedAt         DateTime?
+  hasSeenTour             Boolean           @default(false)
+  guideBannerDismissed    Boolean           @default(false)
+  weeklyStatusDismissedAt DateTime?
+  approvedBy              String?
+  rejectedReason          String?
+  teamId                  String?
+  team                    Team?             @relation(fields: [teamId], references: [id])
+  managedTeams            Team[]            @relation("TeamManager")
+  ownedProjects           Project[]         @relation("ProjectOwner")
+  memberProjects          Project[]         @relation("ProjectMembers")
+  manageBoardProjects     Project[]         @relation("ProjectBoardManagers")
+  goals                   Goal[]
+  goalComments            GoalComment[]     @relation("GoalCommentAuthor")
+  leaves                  LeaveRequest[]    @relation("UserLeave")
+  overtimes               OvertimeRequest[] @relation("UserOvertime")
+  tasks                   Task[]            @relation("TaskAssignee")
+  coAssignedTasks         Task[]            @relation("TaskAssignees")
+  createdTasks            Task[]            @relation("TaskCreator")
+  taskWorklogs            TaskWorklog[]
+  meetingAttendances      ProjectMeeting[]  @relation("MeetingAttendees")
+  proposedMeetings        ProjectMeeting[]  @relation("MeetingProposer")
+  contentItems            ContentItem[]     @relation("ContentCreator")
+  contentResponsible      ContentItem[]     @relation("ContentResponsible")
+  contentDoer             ContentItem[]     @relation("ContentDoer")
+  contentReviewer         ContentItem[]     @relation("ContentReviewer")
+  contentPoster           ContentItem[]     @relation("ContentPoster")
+  contentComments         ContentComment[]  @relation("ContentCommentAuthor")
+  recruitCreated          RecruitPost[]     @relation("RecruitCreator")
+  recruitResponsible      RecruitPost[]     @relation("RecruitResponsible")
+  recruitReviewer         RecruitPost[]     @relation("RecruitReviewer")
+  crmCustomersOwned       Customer[]        @relation("CrmCustomerOwner")
+  crmCustomersCreated     Customer[]        @relation("CrmCustomerCreator")
+  crmDealsOwned           Deal[]            @relation("CrmDealOwner")
+  crmDealsCreated         Deal[]            @relation("CrmDealCreator")
+  crmActivitiesAssigned   CrmActivity[]     @relation("CrmActivityAssignee")
+  crmActivitiesCreated    CrmActivity[]     @relation("CrmActivityCreator")
+  crmDocsOwned            SalesDocument[]   @relation("CrmDocOwner")
+  crmDocsCreated          SalesDocument[]   @relation("CrmDocCreator")
+  crmCasesAssigned        SupportCase[]     @relation("CrmCaseAssignee")
+  crmCasesCreated         SupportCase[]     @relation("CrmCaseCreator")
+  checkIns                CheckIn[]
+  notifications           Notification[]
+  auditLogs               AuditLog[]
+  accounts                Account[]
+  sessions                Session[]
+  createdAt               DateTime          @default(now())
+  updatedAt               DateTime          @updatedAt
+
+  @@index([teamId])
+  @@index([role])
+  @@index([status])
+}
+
+model Team {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  managerId   String?
+  manager     User?     @relation("TeamManager", fields: [managerId], references: [id])
+  members     User[]
+  tasks       Task[]
+  projects    Project[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Project {
+  id                String           @id @default(cuid())
+  name              String
+  slug              String           @unique
+  description       String?
+  color             String?
+  logoUrl           String?
+  status            ProjectStatus    @default(ACTIVE)
+  startDate         DateTime?
+  endDate           DateTime?
+  teamId            String?
+  team              Team?            @relation(fields: [teamId], references: [id])
+  ownerId           String?
+  owner             User?            @relation("ProjectOwner", fields: [ownerId], references: [id])
+  members           User[]           @relation("ProjectMembers")
+  boardManagers     User[]           @relation("ProjectBoardManagers")
+  boards            ProjectBoard[]
+  tasks             Task[]
+  notes             String?
+  feedback          String?
+  golive            String?
+  deploys           String? // JSON array of deploy rounds, each with pre/post checklists
+  reviewers         String? // JSON { hr: userId[], ceo: userId[], tech: userId[] } — project-level reviewer groups
+  feedbackLog       String? // JSON array of dated customer-feedback entries (details, checklist, linked task ids)
+  phase             String           @default("DEV") // lifecycle phase: DEV | GOLIVE | MA
+  goLiveAt          DateTime? // timestamp the project first reached Go-live (for on-time vs endDate stats)
+  vault             String? // encrypted-at-rest JSON of credential entries (ตู้เซฟรหัส)
+  boardConfig       String? // JSON: per-board custom columns { [board]: {id,label,color,type}[] }
+  tabVisibility     String? // JSON: { [tabKey]: userId[] } — empty/absent = visible to all members
+  memberPerms       String? // JSON: { [userId]: capKey[] } per-member capability toggles (see src/lib/projects/access.ts); absent = default member caps
+  teamMeta          String? // JSON: { lead?: userId, roles: { [userId]: { title, order } } } — หัวหน้าโปรเจค + ตำแหน่งรายคนในโปรเจค (ดู src/lib/projects/team.ts)
+  customerReviewers String? // JSON string[] of customer reviewer names (the dropdown shown on EDIT share links)
+  shareSystemInfo   String? // JSON: system info shown on the public share page — { stack[], feUrl, beUrl, kdfSalt, pin{salt,hash,fails,lockedUntil}, creds[{id,label,username,secret(pin-enc)}] }
+  meetings          ProjectMeeting[]
+  shares            ProjectShare[]
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  @@index([status])
+  @@index([teamId])
+}
+
+// Public, unauthenticated share links for a project board. A client/stakeholder
+// outside the company can open /share/<token> without logging in. VIEW = read-only;
+// EDIT = may change task status, add comments (as a named guest), and edit task details.
+model ProjectShare {
+  id          String    @id @default(cuid())
+  token       String    @unique @default(cuid())
+  projectId   String
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  taskId      String? // when set, the link is scoped to a SINGLE task card (not the whole board)
+  task        Task?     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  mode        String    @default("VIEW") // VIEW | EDIT
+  label       String? // optional human label, e.g. "ลูกค้า ACME"
+  createdById String?
+  createdAt   DateTime  @default(now())
+  revokedAt   DateTime? // set = link no longer works
+
+  @@index([projectId])
+  @@index([taskId])
+}
+
+// Per-project discipline boards (BA/Dev/Ops/Tester/UX-UI by default, but each
+// project can add/rename/recolor/reorder/delete its own). A Task's `board` field
+// stores the matching ProjectBoard.key (scoped to the task's project).
+model ProjectBoard {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  key       String // stable key used in ?board= deep-links, boardConfig JSON, and Task.board
+  label     String
+  color     String   @default("zinc")
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@unique([projectId, key])
+  @@index([projectId, order])
+}
+
+model TaskWorklog {
+  id       String   @id @default(cuid())
+  taskId   String
+  task     Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  userId   String
+  user     User     @relation(fields: [userId], references: [id])
+  minutes  Int
+  note     String?
+  loggedAt DateTime @default(now())
+
+  @@index([taskId, loggedAt])
+}
+
+model ProjectMeeting {
+  id           String    @id @default(cuid())
+  projectId    String
+  project      Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  kind         String    @default("meeting") // "meeting" | "training"
+  status       String    @default("scheduled") // "proposed" | "scheduled" | "done" | "cancelled"
+  title        String
+  startAt      DateTime
+  endAt        DateTime?
+  link         String?
+  note         String?
+  details      String? // วาระ / agenda
+  summary      String? // สรุปการประชุม (Tiptap HTML)
+  proposedById String?
+  proposedBy   User?     @relation("MeetingProposer", fields: [proposedById], references: [id])
+  attendees    User[]    @relation("MeetingAttendees")
+  tasks        Task[]    @relation("MeetingTasks") // action items แตกเป็นงาน
+  createdAt    DateTime  @default(now())
+
+  @@index([projectId, startAt])
+}
+
+model Task {
+  id               String           @id @default(cuid())
+  number           Int              @unique @default(autoincrement())
+  projectSeq       Int?
+  code             String?
+  title            String
+  description      String?
+  status           TaskStatus       @default(TODO)
+  priority         TaskPriority     @default(MEDIUM)
+  source           TaskSource       @default(MANUAL)
+  sourceRef        String?
+  board            String? // ProjectBoard.key within this task's project (was TaskBoard enum)
+  stage            String?
+  links            Json?
+  dueDate          DateTime?
+  startedAt        DateTime?
+  completedAt      DateTime?
+  estimatedMinutes Int?
+  actualMinutes    Int?
+  tags             String[]         @default([])
+  assigneeId       String
+  assignee         User             @relation("TaskAssignee", fields: [assigneeId], references: [id])
+  assignees        User[]           @relation("TaskAssignees")
+  creatorId        String?
+  creator          User?            @relation("TaskCreator", fields: [creatorId], references: [id])
+  teamId           String?
+  team             Team?            @relation(fields: [teamId], references: [id])
+  projectId        String?
+  project          Project?         @relation(fields: [projectId], references: [id])
+  meetingId        String? // action item ที่แตกมาจากการประชุม
+  meeting          ProjectMeeting?  @relation("MeetingTasks", fields: [meetingId], references: [id])
+  parentId         String?
+  parent           Task?            @relation("TaskSubtasks", fields: [parentId], references: [id])
+  subtasks         Task[]           @relation("TaskSubtasks")
+  aiInsight        String?
+  bugs             String? // JSON array of lightweight bugs: {id,title,status:open|fixed,feedbackId?,createdAt}
+  // Customer acceptance (UAT) — set from an EDIT share link by the client.
+  customerReview   String? // null = ยังไม่ตรวจ, "APPROVED" = ผ่าน, "REJECTED" = ไม่ผ่าน (ตีกลับ)
+  customerReviewAt DateTime?
+  customerReviewBy String? // customer reviewer name who gave the verdict
+  uatUrl           String? // link to the live feature for the customer to test (team-set)
+  reviewItems      TaskReviewItem[]
+  attachments      TaskAttachment[]
+  comments         TaskComment[]
+  worklogs         TaskWorklog[]
+  shares           ProjectShare[]
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([assigneeId, status])
+  @@index([dueDate])
+  @@index([teamId])
+  @@index([projectId])
+  @@index([source, sourceRef])
+}
+
+// Acceptance-criteria checklist for a task. The team defines the items; the
+// customer ticks each one ผ่าน/ไม่ผ่าน from an EDIT share link.
+model TaskReviewItem {
+  id         String    @id @default(cuid())
+  taskId     String
+  task       Task      @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  label      String
+  status     String    @default("PENDING") // PENDING | PASS | FAIL
+  note       String? // optional reason, esp. when FAIL
+  reviewedBy String? // guest name
+  reviewedAt DateTime?
+  order      Int       @default(0)
+  createdAt  DateTime  @default(now())
+
+  @@index([taskId])
+}
+
+model TaskAttachment {
+  id         String       @id @default(cuid())
+  taskId     String
+  task       Task         @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  commentId  String?
+  comment    TaskComment? @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  source     String // "JIRA" etc.
+  externalId String // Jira attachment id (or other source id)
+  filename   String
+  mimeType   String?
+  size       Int?
+  isImage    Boolean      @default(false)
+  isVideo    Boolean      @default(false)
+  contentUrl String // Original authenticated URL (fetched via proxy)
+  createdAt  DateTime     @default(now())
+
+  @@unique([taskId, externalId])
+  @@index([taskId])
+}
+
+model TaskComment {
+  id              String           @id @default(cuid())
+  taskId          String
+  task            Task             @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  parentId        String?
+  parent          TaskComment?     @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies         TaskComment[]    @relation("CommentReplies")
+  attachments     TaskAttachment[]
+  source          String // "JIRA"
+  externalId      String
+  authorName      String?
+  authorEmail     String?
+  authorImage     String?
+  body            String
+  remoteCreatedAt DateTime
+  remoteUpdatedAt DateTime?
+  syncedAt        DateTime         @default(now())
+
+  @@unique([taskId, externalId])
+  @@index([taskId, remoteCreatedAt])
+}
+
+model CheckIn {
+  id           String        @id @default(cuid())
+  type         CheckInType
+  userId       String
+  user         User          @relation(fields: [userId], references: [id])
+  workLocation WorkLocation?
+  lat          Float?
+  lng          Float?
+  accuracy     Float?
+  ipAddress    String?
+  userAgent    String?
+  mood         Int?
+  plan         String?
+  summary      String?
+  blockers     String?
+  needsHelp    Boolean       @default(false)
+  aiSummary    String?
+  createdAt    DateTime      @default(now())
+
+  @@index([userId, createdAt])
+  @@index([needsHelp, createdAt])
+}
+
+model Notification {
+  id        String              @id @default(cuid())
+  userId    String
+  user      User                @relation(fields: [userId], references: [id])
+  channel   NotificationChannel
+  status    NotificationStatus  @default(PENDING)
+  subject   String?
+  body      String
+  payload   Json?
+  sentAt    DateTime?
+  readAt    DateTime?
+  error     String?
+  createdAt DateTime            @default(now())
+
+  @@index([userId, status])
+  @@index([userId, readAt])
+  @@index([status, createdAt])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  metadata  Json?
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([entity, entityId])
+}
+
+model Integration {
+  id         String              @id @default(cuid())
+  provider   IntegrationProvider
+  name       String
+  config     Json
+  enabled    Boolean             @default(true)
+  lastSyncAt DateTime?
+  createdAt  DateTime            @default(now())
+  updatedAt  DateTime            @updatedAt
+
+  @@unique([provider, name])
+}
+
+// NextAuth models
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Position {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  order     Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@index([active, order])
+}
+
+model Department {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  order     Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@index([active, order])
+}
+
+model Goal {
+  id          String        @id @default(cuid())
+  userId      String
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  scope       GoalScope     @default(WEEKLY)
+  status      GoalStatus    @default(ACTIVE)
+  progress    Int           @default(0)
+  periodStart DateTime
+  periodEnd   DateTime
+  achievedAt  DateTime?
+  comments    GoalComment[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([userId, status])
+  @@index([periodStart, periodEnd])
+}
+
+model GoalComment {
+  id        String   @id @default(cuid())
+  goalId    String
+  goal      Goal     @relation(fields: [goalId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User     @relation("GoalCommentAuthor", fields: [authorId], references: [id])
+  body      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([goalId, createdAt])
+}
+
+model CompanyHoliday {
+  id          String    @id @default(cuid())
+  name        String
+  date        DateTime  @db.Date
+  endDate     DateTime? @db.Date
+  emoji       String?
+  description String?
+  createdBy   String?
+  createdAt   DateTime  @default(now())
+
+  @@index([date])
+}
+
+model LeaveRequest {
+  id             String      @id @default(cuid())
+  userId         String
+  user           User        @relation("UserLeave", fields: [userId], references: [id], onDelete: Cascade)
+  type           LeaveType
+  status         LeaveStatus @default(PENDING)
+  startDate      DateTime    @db.Date
+  endDate        DateTime    @db.Date
+  halfDay        Boolean     @default(false)
+  reason         String
+  emoji          String?
+  approvedBy     String?
+  approvedAt     DateTime?
+  rejectedReason String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@index([userId, status])
+  @@index([startDate, endDate])
+}
+
+// คำขอโอที (overtime) — reuses LeaveStatus for the approval lifecycle.
+model OvertimeRequest {
+  id             String      @id @default(cuid())
+  userId         String
+  user           User        @relation("UserOvertime", fields: [userId], references: [id], onDelete: Cascade)
+  date           DateTime    @db.Date
+  hours          Float
+  reason         String
+  status         LeaveStatus @default(PENDING)
+  approvedBy     String?
+  approvedAt     DateTime?
+  rejectedReason String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@index([userId, status])
+  @@index([date])
+}
+
+model EmailRead {
+  id        String   @id @default(cuid())
+  userId    String
+  messageId String
+  readAt    DateTime @default(now())
+
+  @@unique([userId, messageId])
+  @@index([userId, readAt])
+}
+
+model KnowledgePage {
+  id           String          @id @default(cuid())
+  notionId     String          @unique
+  parentId     String?
+  parent       KnowledgePage?  @relation("PageTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children     KnowledgePage[] @relation("PageTree")
+  title        String
+  slug         String          @unique
+  icon         String?
+  coverUrl     String?
+  content      String          @db.Text
+  plainText    String?         @db.Text
+  order        Int             @default(0)
+  archived     Boolean         @default(false)
+  lastSyncedAt DateTime        @default(now())
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  @@index([parentId])
+  @@index([archived, order])
+}
+
+model KpiTarget {
+  id               String   @id @default(cuid())
+  userId           String?  @unique
+  onTimeRate       Int      @default(80)
+  cycleHours       Int      @default(48)
+  throughputWeekly Int      @default(5)
+  goalsHitRate     Int      @default(70)
+  checkinStreak    Int      @default(5)
+  attendanceRate   Int      @default(85)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Kudos {
+  id         String   @id @default(cuid())
+  fromUserId String
+  toUserId   String
+  message    String   @db.Text
+  emoji      String?
+  createdAt  DateTime @default(now())
+
+  @@index([toUserId, createdAt])
+  @@index([fromUserId, createdAt])
+}
+
+model WeeklyInsight {
+  id        String   @id @default(cuid())
+  userId    String
+  weekStart DateTime @db.Date
+  summary   String   @db.Text
+  createdAt DateTime @default(now())
+
+  @@unique([userId, weekStart])
+  @@index([userId, weekStart])
+}
+
+enum SubmissionStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  REJECTED
+}
+
+model Logbook {
+  id             String           @id @default(cuid())
+  userId         String
+  date           DateTime         @db.Date
+  hours          Float            @default(8)
+  content        String           @db.Text
+  status         SubmissionStatus @default(SUBMITTED)
+  approvedBy     String?
+  approvedAt     DateTime?
+  rejectedReason String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@unique([userId, date])
+  @@index([userId, date])
+  @@index([status])
+}
+
+model WeeklyReport {
+  id         String           @id @default(cuid())
+  userId     String
+  weekStart  DateTime         @db.Date
+  highlights String           @db.Text
+  blockers   String?          @db.Text
+  nextWeek   String?          @db.Text
+  status     SubmissionStatus @default(SUBMITTED)
+  approvedBy String?
+  approvedAt DateTime?
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+
+  @@unique([userId, weekStart])
+  @@index([userId, weekStart])
+  @@index([status])
+}
+
+enum CompanyGoalStatus {
+  PLANNED
+  ACTIVE
+  AT_RISK
+  ACHIEVED
+  MISSED
+}
+
+model CompanyGoal {
+  id          String            @id @default(cuid())
+  title       String
+  description String?           @db.Text
+  scope       GoalScope         @default(QUARTERLY)
+  status      CompanyGoalStatus @default(ACTIVE)
+  progress    Int               @default(0)
+  ownerId     String?
+  periodStart DateTime
+  periodEnd   DateTime
+  order       Int               @default(0)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@index([status, periodEnd])
+}
+
+model Announcement {
+  id          String    @id @default(cuid())
+  authorId    String
+  title       String
+  body        String    @db.Text
+  pinned      Boolean   @default(false)
+  publishedAt DateTime  @default(now())
+  expiresAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([publishedAt])
+}
+
+model AnnouncementRead {
+  id             String   @id @default(cuid())
+  userId         String
+  announcementId String
+  readAt         DateTime @default(now())
+
+  @@unique([userId, announcementId])
+  @@index([userId])
+}
+
+model OneOnOneNote {
+  id           String   @id @default(cuid())
+  targetUserId String
+  authorId     String
+  date         DateTime @default(now())
+  content      String   @db.Text
+  actionItems  String?  @db.Text
+  isPrivate    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([targetUserId, date])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ── Content module (เพจ & ช่องทาง / คอนเทนต์) ────────────────────────────────
+enum ChannelPlatform {
+  FACEBOOK
+  INSTAGRAM
+  TIKTOK
+  YOUTUBE
+  LINE
+  LINE_OA
+  WEBSITE
+  X
+  LEMON8
+  OTHER
+}
+
+// Singleton config for the content module — currently the curated "content team"
+// (user ids allowed to appear in content assignee pickers). id is always "singleton".
+model ContentConfig {
+  id        String   @id
+  teamIds   String   @default("[]") // JSON array of User.id
+  updatedAt DateTime @updatedAt
+}
+
+// Single shared credential vault for all content channels (ตู้เซฟรหัสช่องทาง).
+// One row, id = "singleton". `data` is the encrypted-at-rest JSON store; the
+// per-channel passwords are PIN-derived-encrypted and never leave the server
+// without the 6-digit PIN. Mirrors the per-project vault on Project.vault.
+model ContentVault {
+  id        String   @id
+  data      String   @default("")
+  updatedAt DateTime @updatedAt
+}
+
+// A "เพจ" — a brand/entity (e.g. 1ManCompany) that owns several channels.
+model ContentPage {
+  id        String    @id @default(cuid())
+  name      String
+  logoUrl   String?
+  note      String?
+  channels  Channel[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+enum ContentStatus {
+  IDEA
+  DRAFT
+  IN_PROGRESS
+  REVIEW
+  NEEDS_REVISION
+  REVISED
+  READY
+  SCHEDULED
+  PUBLISHED
+  CANCELLED
+}
+
+model Channel {
+  id               String          @id @default(cuid())
+  pageId           String?
+  page             ContentPage?    @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  name             String
+  platform         ChannelPlatform @default(OTHER)
+  handle           String?
+  logoUrl          String?
+  url              String?
+  note             String?
+  active           Boolean         @default(true)
+  // Facebook Page auto-post connection (platform=FACEBOOK). fbPageToken is an
+  // encrypted (AES-GCM via src/lib/crypto.ts) long-lived Page access token.
+  fbPageId         String?
+  fbPageName       String?
+  fbPageToken      String? // encrypted blob — never expose to the client
+  fbTokenExpiresAt DateTime?
+  fbConnectedAt    DateTime?
+  fbGroups         String? // JSON [{name,url}] — groups to hand-share a published post into
+  contents         ContentItem[]
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  @@index([pageId])
+  @@index([active])
+}
+
+model ContentItem {
+  id            String              @id @default(cuid())
+  title         String
+  channelId     String?
+  channel       Channel?            @relation(fields: [channelId], references: [id], onDelete: SetNull)
+  status        ContentStatus       @default(IDEA)
+  startAt       DateTime?
+  publishAt     DateTime?
+  // Facebook auto-publish: when autoPublish=true + status=SCHEDULED + publishAt<=now,
+  // the publish-facebook cron posts to the channel's connected Page.
+  autoPublish   Boolean             @default(false)
+  caption       String? // the actual text posted to social (falls back to title)
+  firstComment  String? // optional auto-posted first comment under the FB post (links/hashtags)
+  fbPostId      String? // Graph API post id once published
+  fbPostedAt    DateTime?
+  postError     String? // last auto-publish failure (shown on the card)
+  shareGroups   String? // JSON [{url,name,done}] — groups picked to hand-share this post into
+  link          String?
+  refs          String? // JSON array of reference links ["url", ...]
+  brief         String? // โจทย์/บรีฟงาน
+  driveUrl      String? // ลิงก์ Google Drive ของงานนั้น
+  script        String? // สคริปต์คลิป/วิดีโอ
+  checklist     String? // JSON array of QA checklist items (ตรวจก่อนโพสต์)
+  note          String?
+  createdById   String?
+  createdBy     User?               @relation("ContentCreator", fields: [createdById], references: [id])
+  // มอบหมายงาน — ผู้รับผิดชอบ / ผู้ทำ / ผู้ตรวจงาน / ผู้โพสต์
+  responsibleId String?
+  responsible   User?               @relation("ContentResponsible", fields: [responsibleId], references: [id])
+  doerId        String?
+  doer          User?               @relation("ContentDoer", fields: [doerId], references: [id])
+  reviewerId    String?
+  reviewer      User?               @relation("ContentReviewer", fields: [reviewerId], references: [id])
+  posterId      String?
+  poster        User?               @relation("ContentPoster", fields: [posterId], references: [id])
+  attachments   ContentAttachment[]
+  comments      ContentComment[]
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  @@index([status, publishAt])
+  @@index([channelId])
+}
+
+model ContentAttachment {
+  id            String          @id @default(cuid())
+  contentItemId String
+  contentItem   ContentItem     @relation(fields: [contentItemId], references: [id], onDelete: Cascade)
+  commentId     String?
+  comment       ContentComment? @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  kind          String          @default("file") // file | draft | comment
+  version       Int? // for kind=draft: incrementing version number (a set shares one)
+  order         Int             @default(0) // sort order within a draft version (drag to reorder)
+  url           String
+  name          String
+  isImage       Boolean         @default(false)
+  isVideo       Boolean         @default(false)
+  mimeType      String?
+  size          Int?
+  createdById   String?
+  createdAt     DateTime        @default(now())
+
+  @@index([contentItemId])
+  @@index([commentId])
+}
+
+// User-authored work comment on a content item (with optional image/file attachments).
+model ContentComment {
+  id            String              @id @default(cuid())
+  contentItemId String
+  contentItem   ContentItem         @relation(fields: [contentItemId], references: [id], onDelete: Cascade)
+  authorId      String?
+  author        User?               @relation("ContentCommentAuthor", fields: [authorId], references: [id])
+  body          String
+  attachments   ContentAttachment[]
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  @@index([contentItemId, createdAt])
+}
+
+// Posting cadence target — set on a whole page (brand) or a single channel.
+model ContentGoal {
+  id           String   @id @default(cuid())
+  pageId       String?  @unique
+  channelId    String?  @unique
+  postsPerWeek Int      @default(2)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// ── Recruitment module (รับสมัครงาน) ─────────────────────────────────────────
+// วางแผน + ตรวจ + ลงประกาศรับสมัครงาน — โครงเดียวกับ Content แต่เป็นโพสต์หาคน
+enum RecruitStatus {
+  IDEA // ไอเดีย / ตำแหน่งที่อยากเปิด
+  DRAFT // ร่างประกาศ
+  REVIEW // รอตรวจ
+  APPROVED // อนุมัติ พร้อมลง
+  PUBLISHED // ลงประกาศแล้ว
+  CLOSED // ปิดรับ
+  CANCELLED // ยกเลิก
+}
+
+model RecruitPost {
+  id            String              @id @default(cuid())
+  title         String // หัวข้อประกาศ เช่น "รับสมัคร Frontend Developer"
+  position      String? // ตำแหน่งงาน
+  headcount     Int? // จำนวนที่รับ
+  source        String              @default("OTHER") // ช่องทางที่จะลง (FACEBOOK/JOBTHAI/...) — ดู recruit-meta
+  status        RecruitStatus       @default(IDEA)
+  startAt       DateTime? // วันเริ่มร่าง
+  publishAt     DateTime? // วันลงประกาศ (ปฏิทินยึดวันนี้)
+  closeAt       DateTime? // วันปิดรับ
+  link          String? // ลิงก์ประกาศที่ลงแล้ว
+  jd            String? // รายละเอียดงาน / JD
+  note          String? // โน้ตเพิ่มเติม
+  createdById   String?
+  createdBy     User?               @relation("RecruitCreator", fields: [createdById], references: [id])
+  responsibleId String?
+  responsible   User?               @relation("RecruitResponsible", fields: [responsibleId], references: [id])
+  reviewerId    String?
+  reviewer      User?               @relation("RecruitReviewer", fields: [reviewerId], references: [id])
+  attachments   RecruitAttachment[]
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  @@index([status, publishAt])
+}
+
+// รูป/ไฟล์แนบของประกาศรับสมัคร (แกลเลอรีรูป + ไฟล์) — เก็บไฟล์จริงใน ./uploads/recruit-files
+model RecruitAttachment {
+  id          String      @id @default(cuid())
+  recruitId   String
+  recruit     RecruitPost @relation(fields: [recruitId], references: [id], onDelete: Cascade)
+  order       Int         @default(0)
+  url         String
+  name        String
+  isImage     Boolean     @default(false)
+  isVideo     Boolean     @default(false)
+  mimeType    String?
+  size        Int?
+  createdById String?
+  createdAt   DateTime    @default(now())
+
+  @@index([recruitId])
+}
+
+// ============================ CRM ============================
+// โมดูล CRM (เห็นเฉพาะ CEO ก่อน) — แพตเทิร์นเดียวกับ RecruitPost:
+// cuid id, createdAt/updatedAt, String สำหรับ field ที่ขยายได้ (validate ผ่าน src/lib/crm/crm-meta.ts),
+// enum สำหรับ lifecycle, @relation ชัดเจน + back-ref บน User, @@index ทุกคอลัมน์ที่ filter,
+// hard delete + onDelete: Cascade สำหรับลูก. เงิน = Decimal @db.Decimal(12,2).
+
+enum DealOutcome {
+  OPEN
+  WON
+  LOST
+}
+
+enum DocType {
+  QUOTATION // ใบเสนอราคา        prefix QT
+  INVOICE // ใบแจ้งหนี้/ใบกำกับภาษี prefix INV
+  RECEIPT // ใบเสร็จรับเงิน      prefix RC
+}
+
+enum DocStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  PAID
+  VOID
+}
+
+enum SupportStatus {
+  NEW
+  OPEN
+  PENDING
+  RESOLVED
+  CLOSED
+}
+
+enum SupportPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+// ---- ลูกค้า & ผู้ติดต่อ ----
+model Customer {
+  id           String          @id @default(cuid())
+  name         String // ชื่อที่ใช้เรียก (display)
+  legalName    String? // ชื่อจดทะเบียน (นิติบุคคล) สำหรับใบกำกับภาษี
+  taxId        String? // เลขผู้เสียภาษี 13 หลัก
+  branch       String?         @default("สำนักงานใหญ่") // สำนักงานใหญ่ / สาขาที่ NNNNN
+  address      String? // ที่อยู่ออกใบกำกับภาษี (หลายบรรทัด)
+  phone        String?
+  email        String?
+  website      String?
+  source       String          @default("OTHER") // LINE/FB/WEB/PHONE/WALK_IN/REFERRAL/OTHER — crm-meta
+  note         String?
+  ownerId      String?
+  owner        User?           @relation("CrmCustomerOwner", fields: [ownerId], references: [id])
+  createdById  String?
+  createdBy    User?           @relation("CrmCustomerCreator", fields: [createdById], references: [id])
+  contacts     ContactPerson[]
+  deals        Deal[]
+  activities   CrmActivity[]
+  documents    SalesDocument[]
+  supportCases SupportCase[]
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  @@index([ownerId])
+  @@index([source])
+  @@index([name])
+}
+
+model ContactPerson {
+  id         String        @id @default(cuid())
+  customerId String
+  customer   Customer      @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  name       String
+  title      String? // ตำแหน่ง
+  phone      String?
+  email      String?
+  lineId     String?
+  isPrimary  Boolean       @default(false)
+  note       String?
+  activities CrmActivity[]
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([customerId])
+}
+
+// ---- Pipeline (สเตจปรับได้จาก UI) ----
+model PipelineStage {
+  id          String   @id @default(cuid())
+  key         String   @unique // คีย์เสถียรใช้ใน ?stage= deep-link
+  label       String // ชื่อสเตจ (ไทย)
+  color       String   @default("zinc")
+  order       Int      @default(0)
+  probability Int      @default(0) // % เริ่มต้นเมื่อดีลเข้าสเตจนี้ (forecast)
+  isActive    Boolean  @default(true) // soft-hide แทนการลบ (กันดีลเก่ากำพร้า)
+  deals       Deal[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([order])
+}
+
+model Deal {
+  id            String          @id @default(cuid())
+  title         String // ชื่อดีล/โอกาสการขาย
+  customerId    String
+  customer      Customer        @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  stageId       String
+  stage         PipelineStage   @relation(fields: [stageId], references: [id])
+  amount        Decimal         @default(0) @db.Decimal(12, 2)
+  currency      String          @default("THB")
+  probability   Int             @default(0) // % override (ค่าเริ่มจากสเตจ)
+  expectedClose DateTime?       @db.Date
+  outcome       DealOutcome     @default(OPEN)
+  lostReason    String? // กรอกเมื่อ outcome=LOST — crm-meta
+  closedAt      DateTime? // เซ็ตเมื่อ WON/LOST (won-revenue-by-month)
+  source        String          @default("OTHER")
+  note          String?
+  ownerId       String?
+  owner         User?           @relation("CrmDealOwner", fields: [ownerId], references: [id])
+  createdById   String?
+  createdBy     User?           @relation("CrmDealCreator", fields: [createdById], references: [id])
+  activities    CrmActivity[]
+  documents     SalesDocument[]
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([stageId, outcome])
+  @@index([ownerId])
+  @@index([outcome, closedAt]) // win/loss + revenue-by-month
+  @@index([customerId])
+}
+
+// ---- กิจกรรม (โทร/ประชุม/งาน/โน้ต/อีเมล) ----
+model CrmActivity {
+  id          String         @id @default(cuid())
+  type        String         @default("NOTE") // CALL/MEETING/TASK/NOTE/EMAIL — crm-meta
+  subject     String
+  body        String?
+  dueAt       DateTime? // กำหนด/เวลานัด (ปฏิทิน + เตือน)
+  done        Boolean        @default(false)
+  doneAt      DateTime?
+  customerId  String?
+  customer    Customer?      @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  contactId   String?
+  contact     ContactPerson? @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  dealId      String?
+  deal        Deal?          @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  assigneeId  String?
+  assignee    User?          @relation("CrmActivityAssignee", fields: [assigneeId], references: [id])
+  createdById String?
+  createdBy   User?          @relation("CrmActivityCreator", fields: [createdById], references: [id])
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([assigneeId, done, dueAt]) // เตือน follow-up + per-owner
+  @@index([dueAt]) // ปฏิทิน
+  @@index([dealId])
+  @@index([customerId])
+}
+
+// ---- เอกสารการขาย (QT → INV → RC) ----
+model DocCounter {
+  id      String  @id @default(cuid())
+  docType DocType
+  year    Int
+  seq     Int     @default(0)
+
+  @@unique([docType, year]) // ตัวนับ atomic หนึ่งแถวต่อ type/ปี
+}
+
+model SalesDocument {
+  id         String    @id @default(cuid())
+  docType    DocType
+  number     String?   @unique // QT-2026-0001 — null ตอน DRAFT, ออกเลขตอน issue ครั้งแรก
+  status     DocStatus @default(DRAFT)
+  version    Int       @default(1) // เวอร์ชันปัจจุบัน — +1 ทุกครั้งที่แก้หลังออกเลข (snapshot เก่าเก็บใน SalesDocumentVersion, เลขเอกสารคงเดิม)
+  issueDate  DateTime? @db.Date // เซ็ตตอน issue
+  validUntil DateTime? @db.Date // ยืนราคาถึง (ใบเสนอราคา)
+  dueDate    DateTime? @db.Date // ครบกำหนดชำระ (ใบแจ้งหนี้)
+  acceptedAt DateTime? // ลูกค้ากดยอมรับใบเสนอราคาผ่านลิงก์สาธารณะ
+
+  // --- snapshot ลูกค้า แช่แข็งตอน issue (กฎหมาย) ---
+  customerId  String?
+  customer    Customer? @relation(fields: [customerId], references: [id])
+  custName    String
+  custTaxId   String?
+  custBranch  String?
+  custAddress String?
+  custPhone   String?
+
+  // --- snapshot เงิน ---
+  vatMode    String  @default("EXCLUSIVE") // EXCLUSIVE | INCLUSIVE
+  vatRate    Decimal @default(7) @db.Decimal(5, 2)
+  subtotal   Decimal @default(0) @db.Decimal(12, 2)
+  discount   Decimal @default(0) @db.Decimal(12, 2)
+  vatAmount  Decimal @default(0) @db.Decimal(12, 2)
+  grandTotal Decimal @default(0) @db.Decimal(12, 2)
+  whtRate    Decimal @default(0) @db.Decimal(5, 2)  // ภาษีหัก ณ ที่จ่าย % (0 = ไม่หัก)
+  whtAmount  Decimal @default(0) @db.Decimal(12, 2)  // ยอดหัก ณ ที่จ่าย (คำนวณจากฐานก่อน VAT)
+
+  notes      String?
+  terms      String?
+  shareToken String? @unique @default(cuid()) // public /crm/doc/<token>
+
+  dealId      String?
+  deal        Deal?           @relation(fields: [dealId], references: [id])
+  // chain QT→INV→RC
+  sourceDocId String?
+  sourceDoc   SalesDocument?  @relation("DocConversion", fields: [sourceDocId], references: [id])
+  derivedDocs SalesDocument[] @relation("DocConversion")
+
+  items       SalesDocumentItem[]
+  versions    SalesDocumentVersion[]
+  // TODO(งานค้าง): comment ชั่วคราว 2026-06-29 — model PaymentMilestone / SalesDocumentAttachment ยังไม่ถูกนิยาม
+  // ทำให้ schema invalid + deploy ไม่ได้ เปิดกลับเมื่อสร้าง 2 model นี้เสร็จ
+  // milestones  PaymentMilestone[]
+  // attachments SalesDocumentAttachment[]
+  ownerId     String?
+  owner       User?               @relation("CrmDocOwner", fields: [ownerId], references: [id])
+  createdById String?
+  createdBy   User?               @relation("CrmDocCreator", fields: [createdById], references: [id])
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  @@index([docType, status])
+  @@index([customerId])
+  @@index([dealId])
+  @@index([issueDate])
+}
+
+model SalesDocumentItem {
+  id          String        @id @default(cuid())
+  documentId  String
+  document    SalesDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  order       Int           @default(0)
+  description String
+  qty         Decimal       @default(1) @db.Decimal(12, 2)
+  unitPrice   Decimal       @default(0) @db.Decimal(12, 2)
+  discount    Decimal       @default(0) @db.Decimal(12, 2) // ส่วนลดระดับบรรทัด
+  amount      Decimal       @default(0) @db.Decimal(12, 2) // qty*unitPrice-discount (snapshot)
+  createdAt   DateTime      @default(now())
+
+  @@index([documentId, order])
+}
+
+// เก็บ "ภาพถ่าย" ของเอกสารแต่ละเวอร์ชันก่อนถูกแก้ — เลขเอกสารเดิมแต่ดูย้อนหลังได้
+// snapshot = PrintDoc JSON เต็ม (header + รายการ + ยอด) ของเวอร์ชันนั้น ๆ
+model SalesDocumentVersion {
+  id            String        @id @default(cuid())
+  documentId    String
+  document      SalesDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  version       Int // เลขเวอร์ชันของ snapshot นี้ (เวอร์ชันเก่าที่ถูกแทนที่)
+  snapshot      Json // ภาพถ่ายเอกสารเต็ม (รูปแบบ PrintDoc)
+  note          String? // เหตุผล/บันทึกการแก้ไข
+  createdById   String? // ผู้แก้ไข (id, ไม่ผูก FK เพื่อลดผลกระทบ schema)
+  createdByName String?
+  createdAt     DateTime      @default(now())
+
+  @@unique([documentId, version])
+  @@index([documentId])
+}
+
+// ---- ซัพพอร์ต & SLA ----
+model SlaPolicy {
+  id               String          @id @default(cuid())
+  name             String
+  priority         SupportPriority @unique // หนึ่ง policy ต่อ priority
+  firstResponseMin Int // นาที (business-hours) ถึง first response
+  resolutionMin    Int // นาที (business-hours) ถึง resolve
+  isActive         Boolean         @default(true)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+}
+
+model SupportCase {
+  id               String          @id @default(cuid())
+  number           String?         @unique // CASE-2026-0001 (ผ่าน DocCounter)
+  subject          String
+  description      String?
+  category         String          @default("OTHER") // crm-meta
+  channel          String          @default("OTHER") // LINE/FB/EMAIL/PHONE/WEB — crm-meta
+  priority         SupportPriority @default(MEDIUM)
+  status           SupportStatus   @default(NEW)
+  customerId       String?
+  customer         Customer?       @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  contactId        String?
+  assigneeId       String?
+  assignee         User?           @relation("CrmCaseAssignee", fields: [assigneeId], references: [id])
+  createdById      String?
+  createdBy        User?           @relation("CrmCaseCreator", fields: [createdById], references: [id])
+  // --- SLA (คำนวณตอนสร้าง/เปลี่ยน priority, แบบ business-hours) ---
+  firstResponseDue DateTime?
+  firstRespondedAt DateTime?
+  resolutionDue    DateTime?
+  resolvedAt       DateTime?
+  closedAt         DateTime?
+  slaBreached      Boolean         @default(false) // เซ็ตโดย cron breach-detect
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  @@index([status, priority])
+  @@index([assigneeId, status])
+  @@index([firstResponseDue]) // สแกน breach
+  @@index([resolutionDue])
+  @@index([customerId])
+}

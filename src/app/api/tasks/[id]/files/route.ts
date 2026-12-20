@@ -1,0 +1,35 @@
+import { NextResponse } from "next/server";
+import { promises as fs } from "node:fs";
+import path from "node:path";
+import { randomUUID } from "node:crypto";
+import { auth } from "@/lib/auth";
+import { isTaskAssignee } from "@/lib/tasks/tasks";
+import { prisma } from "@/lib/prisma";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const DIR = "/app/uploads/project-files";
+const MAX_BYTES = 25 * 1024 * 1024;
+
+export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const session = await auth();
+  if (!session?.user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  const { id } = await params;
+  const task = await prisma.task.findUnique({ where: { id }, select: { assigneeId: true, assignees: { select: { id: true } } } });
+  if (!task) return NextResponse.json({ error: "not found" }, { status: 404 });
+  if (!isTaskAssignee(task, session.user.id) && !["CEO", "ADMIN", "MANAGER"].includes(session.user.role)) {
+    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  }
+
+  const form = await req.formData();
+  const file = form.get("file");
+  if (!(file instanceof File) || file.size === 0) return NextResponse.json({ error: "no file" }, { status: 400 });
+  if (file.size > MAX_BYTES) return NextResponse.json({ error: "ไฟล์ใหญ่เกิน 25MB" }, { status: 413 });
+
+  const ext = (file.name.split(".").pop() ?? "bin").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 6) || "bin";
+  await fs.mkdir(DIR, { recursive: true });
+  const stored = `${randomUUID()}.${ext}`;
+  await fs.writeFile(path.join(DIR, stored), Buffer.from(await file.arrayBuffer()));
+  return NextResponse.json({ url: `/api/projects/file/${stored}`, name: file.name });
+}

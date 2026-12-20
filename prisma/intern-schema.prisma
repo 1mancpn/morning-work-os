@@ -1,0 +1,607 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/intern-client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("INTERN_DATABASE_URL")
+}
+
+enum Role {
+  EMPLOYEE
+  MANAGER
+  CEO
+  ADMIN
+  INTERN
+  MENTOR
+  UNIVERSITY_ADVISOR
+}
+
+enum InternshipStatus {
+  PENDING
+  ACTIVE
+  COMPLETED
+  TERMINATED
+}
+
+enum LogbookStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  REJECTED
+}
+
+enum EvaluationType {
+  MID_TERM
+  FINAL
+  ADVISOR_VISIT
+}
+
+enum LeaveType {
+  SICK
+  PERSONAL
+  EMERGENCY
+  OTHER
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum OrgEventType {
+  ADVISOR_VISIT
+  DEADLINE
+  MEETING
+  ANNOUNCEMENT
+  OTHER
+}
+
+enum UserStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  BLOCKED
+  DONE
+  CANCELLED
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum TaskSource {
+  MANUAL
+  JIRA
+  LARK
+  LINE
+  AI_SUGGESTED
+  RECURRING
+}
+
+enum CheckInType {
+  MORNING
+  EVENING
+}
+
+enum NotificationChannel {
+  LINE
+  EMAIL
+  LARK
+  IN_APP
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+enum IntegrationProvider {
+  LINE
+  GMAIL
+  LARK
+  JIRA
+}
+
+enum ProjectStatus {
+  PLANNING
+  ACTIVE
+  PAUSED
+  COMPLETED
+  ARCHIVED
+}
+
+enum GoalScope {
+  WEEKLY
+  MONTHLY
+  QUARTERLY
+  INTERNSHIP_PROJECT
+}
+
+enum GoalStatus {
+  ACTIVE
+  ACHIEVED
+  MISSED
+  CANCELLED
+}
+
+model User {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  emailVerified  DateTime?
+  name           String?
+  nickname       String?
+  image          String?
+  role           Role      @default(EMPLOYEE)
+  status         UserStatus @default(PENDING)
+  position       String?
+  department     String?
+  phone          String?
+  employeeId     String?   @unique
+  birthday       DateTime?
+  startDate      DateTime?
+  bio            String?
+  lineUserId     String?   @unique
+  lineLinkCode   String?   @unique
+  lineLinkedAt   DateTime?
+  jiraHost       String?
+  jiraEmail      String?
+  jiraToken      String?
+  jiraLinkedAt   DateTime?
+  timezone       String    @default("Asia/Bangkok")
+  active         Boolean   @default(false)
+  approvedAt     DateTime?
+  approvedBy     String?
+  approvalRequestedAt DateTime?
+  rulesAcceptedAt     DateTime?
+  rejectedReason String?
+  teamId         String?
+  team           Team?     @relation(fields: [teamId], references: [id])
+  managedTeams   Team[]    @relation("TeamManager")
+  ownedProjects  Project[] @relation("ProjectOwner")
+  goals          Goal[]
+  tasks          Task[]    @relation("TaskAssignee")
+  createdTasks   Task[]    @relation("TaskCreator")
+  checkIns       CheckIn[]
+  notifications  Notification[]
+  auditLogs      AuditLog[]
+  accounts       Account[]
+  sessions       Session[]
+  internship     Internship?    @relation("InternshipIntern")
+  mentoring      Internship[]   @relation("InternshipMentor")
+  advising       Internship[]   @relation("InternshipAdvisor")
+  evaluations    Evaluation[]   @relation("EvaluationAuthor")
+  calendarEvents CalendarEvent[]
+  leaveRequests  LeaveRequest[]
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([teamId])
+  @@index([role])
+  @@index([status])
+}
+
+model Team {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?
+  managerId   String?
+  manager     User?    @relation("TeamManager", fields: [managerId], references: [id])
+  members     User[]
+  tasks       Task[]
+  projects    Project[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Project {
+  id          String         @id @default(cuid())
+  name        String
+  slug        String         @unique
+  description String?
+  color       String?
+  status      ProjectStatus  @default(ACTIVE)
+  startDate   DateTime?
+  endDate     DateTime?
+  teamId      String?
+  team        Team?          @relation(fields: [teamId], references: [id])
+  ownerId     String?
+  owner       User?          @relation("ProjectOwner", fields: [ownerId], references: [id])
+  tasks       Task[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([status])
+  @@index([teamId])
+}
+
+model Task {
+  id          String       @id @default(cuid())
+  title       String
+  description String?
+  status      TaskStatus   @default(TODO)
+  priority    TaskPriority @default(MEDIUM)
+  source      TaskSource   @default(MANUAL)
+  sourceRef   String?
+  dueDate     DateTime?
+  startedAt   DateTime?
+  completedAt DateTime?
+  estimatedMinutes Int?
+  actualMinutes    Int?
+  tags        String[]     @default([])
+  assigneeId  String
+  assignee    User         @relation("TaskAssignee", fields: [assigneeId], references: [id])
+  creatorId   String?
+  creator     User?        @relation("TaskCreator", fields: [creatorId], references: [id])
+  teamId      String?
+  team        Team?        @relation(fields: [teamId], references: [id])
+  projectId   String?
+  project     Project?     @relation(fields: [projectId], references: [id])
+  parentId    String?
+  parent      Task?        @relation("TaskSubtasks", fields: [parentId], references: [id])
+  subtasks    Task[]       @relation("TaskSubtasks")
+  aiInsight   String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([assigneeId, status])
+  @@index([dueDate])
+  @@index([teamId])
+  @@index([projectId])
+  @@index([source, sourceRef])
+}
+
+model CheckIn {
+  id         String      @id @default(cuid())
+  type       CheckInType
+  userId     String
+  user       User        @relation(fields: [userId], references: [id])
+  mood       Int?
+  plan       String?
+  summary    String?
+  blockers   String?
+  aiSummary  String?
+  createdAt  DateTime    @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model Notification {
+  id        String              @id @default(cuid())
+  userId    String
+  user      User                @relation(fields: [userId], references: [id])
+  channel   NotificationChannel
+  status    NotificationStatus  @default(PENDING)
+  subject   String?
+  body      String
+  payload   Json?
+  sentAt    DateTime?
+  error     String?
+  createdAt DateTime            @default(now())
+
+  @@index([userId, status])
+  @@index([status, createdAt])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  metadata  Json?
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([entity, entityId])
+}
+
+model Integration {
+  id         String              @id @default(cuid())
+  provider   IntegrationProvider
+  name       String
+  config     Json
+  enabled    Boolean             @default(true)
+  lastSyncAt DateTime?
+  createdAt  DateTime            @default(now())
+  updatedAt  DateTime            @updatedAt
+
+  @@unique([provider, name])
+}
+
+// NextAuth models
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Position {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  order     Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@index([active, order])
+}
+
+model Department {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  order     Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@index([active, order])
+}
+
+model Goal {
+  id          String     @id @default(cuid())
+  userId      String
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  scope       GoalScope  @default(WEEKLY)
+  status      GoalStatus @default(ACTIVE)
+  progress    Int        @default(0)
+  periodStart DateTime
+  periodEnd   DateTime
+  achievedAt  DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([userId, status])
+  @@index([periodStart, periodEnd])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model OrgEvent {
+  id           String        @id @default(cuid())
+  type         OrgEventType
+  title        String
+  description  String?
+  startAt      DateTime
+  endAt        DateTime?
+  cohortId     String?
+  cohort       InternCohort? @relation(fields: [cohortId], references: [id], onDelete: SetNull)
+  remindLine   Boolean       @default(true)
+  createdById  String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([startAt])
+  @@index([type])
+}
+
+model Holiday {
+  id          String   @id @default(cuid())
+  date        DateTime @db.Date
+  name        String
+  description String?
+  recurring   Boolean  @default(false)
+  createdById String?
+  createdAt   DateTime @default(now())
+
+  @@unique([date, name])
+  @@index([date])
+}
+
+model LeaveRequest {
+  id          String      @id @default(cuid())
+  userId      String
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type        LeaveType
+  startDate   DateTime    @db.Date
+  endDate     DateTime    @db.Date
+  days        Float
+  reason      String
+  status      LeaveStatus @default(PENDING)
+  reviewedBy  String?
+  reviewedAt  DateTime?
+  reviewNote  String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([userId, status])
+  @@index([startDate])
+}
+
+model CalendarEvent {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  location    String?
+  start       DateTime
+  end         DateTime
+  allDay      Boolean   @default(false)
+  color       String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([userId, start])
+}
+
+model University {
+  id          String       @id @default(cuid())
+  name        String       @unique
+  faculty     String?
+  department  String?
+  contact     String?
+  active      Boolean      @default(true)
+  internships Internship[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model InternCohort {
+  id          String       @id @default(cuid())
+  name        String       @unique
+  description String?
+  startDate   DateTime?    @db.Date
+  endDate     DateTime?    @db.Date
+  color       String?
+  active      Boolean      @default(true)
+  internships Internship[]
+  orgEvents   OrgEvent[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([active])
+}
+
+model Internship {
+  id                  String            @id @default(cuid())
+  internId            String            @unique
+  intern              User              @relation("InternshipIntern", fields: [internId], references: [id])
+  cohortId            String?
+  cohort              InternCohort?     @relation(fields: [cohortId], references: [id])
+  mentorId            String?
+  mentor              User?             @relation("InternshipMentor", fields: [mentorId], references: [id])
+  advisorId           String?
+  advisor             User?             @relation("InternshipAdvisor", fields: [advisorId], references: [id])
+  universityId        String?
+  university          University?       @relation(fields: [universityId], references: [id])
+  studentCode         String?
+  faculty             String?
+  program             String?
+  studyYear           Int?
+  gpa                 Float?
+  interest            String?
+  advisorName         String?
+  advisorEmail        String?
+  advisorPhone        String?
+  mentorName          String?
+  mentorEmail         String?
+  mentorPhone         String?
+  startDate           DateTime?
+  endDate             DateTime?
+  requiredHours       Int               @default(400)
+  status              InternshipStatus  @default(PENDING)
+  goals               String?
+  logbookEntries      LogbookEntry[]
+  weeklyReports       WeeklyReport[]
+  evaluations         Evaluation[]
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+
+  @@index([status])
+  @@index([mentorId])
+  @@index([advisorId])
+}
+
+model LogbookEntry {
+  id           String        @id @default(cuid())
+  internshipId String
+  internship   Internship    @relation(fields: [internshipId], references: [id], onDelete: Cascade)
+  date         DateTime      @db.Date
+  hoursWorked  Float
+  mood         Int?
+  summary      String
+  tasksDone    String?
+  learnings    String?
+  blockers     String?
+  status       LogbookStatus @default(DRAFT)
+  reviewerId   String?
+  reviewNote   String?
+  reviewedAt   DateTime?
+  comments     LogbookComment[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@unique([internshipId, date])
+  @@index([status])
+}
+
+model LogbookComment {
+  id        String       @id @default(cuid())
+  logbookId String
+  logbook   LogbookEntry @relation(fields: [logbookId], references: [id], onDelete: Cascade)
+  authorId  String
+  body      String
+  createdAt DateTime     @default(now())
+
+  @@index([logbookId, createdAt])
+}
+
+model WeeklyReport {
+  id             String        @id @default(cuid())
+  internshipId   String
+  internship     Internship    @relation(fields: [internshipId], references: [id], onDelete: Cascade)
+  weekNumber     Int
+  periodStart    DateTime      @db.Date
+  periodEnd      DateTime      @db.Date
+  highlights     String
+  challenges     String?
+  nextWeekPlan   String?
+  mentorFeedback String?
+  advisorFeedback String?
+  status         LogbookStatus @default(DRAFT)
+  submittedAt    DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@unique([internshipId, weekNumber])
+}
+
+model Evaluation {
+  id           String         @id @default(cuid())
+  internshipId String
+  internship   Internship     @relation(fields: [internshipId], references: [id], onDelete: Cascade)
+  type         EvaluationType
+  evaluatorId  String
+  evaluator    User           @relation("EvaluationAuthor", fields: [evaluatorId], references: [id])
+  scores       Json
+  strengths    String?
+  improvements String?
+  overall      String?
+  submittedAt  DateTime       @default(now())
+
+  @@index([internshipId, type])
+}

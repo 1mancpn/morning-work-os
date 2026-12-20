@@ -1,0 +1,330 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Theme-flipping overlay tint: white in dark, dark-gray in light.
+     Drives every `*-tint/<alpha>` utility (bg/border/via/from/...) so the
+     thousands of former `*-white/<alpha>` overlays invert automatically. */
+  --color-tint: rgb(var(--tint-rgb));
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Light theme (default :root) — soft off-white / นวลตา */
+:root {
+  --radius: 0.75rem;
+
+  --tint-rgb: 24 24 27; /* zinc-900 → dark overlays on light surfaces */
+  color-scheme: light;
+
+  --background: oklch(0.97 0.003 90);
+  --foreground: oklch(0.22 0 0);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0 0);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0 0);
+
+  --primary: oklch(0.22 0 0);
+  --primary-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.95 0.002 90);
+  --secondary-foreground: oklch(0.22 0 0);
+
+  --muted: oklch(0.95 0.002 90);
+  --muted-foreground: oklch(0.45 0 0);
+
+  --accent: oklch(0.94 0.003 90);
+  --accent-foreground: oklch(0.22 0 0);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --success: oklch(0.6 0.17 149.579);
+  --warning: oklch(0.72 0.16 70);
+
+  --border: rgb(var(--tint-rgb) / 10%);
+  --input: rgb(var(--tint-rgb) / 14%);
+  --ring: oklch(0.6 0 0);
+}
+
+/* Dark theme — the original palette */
+.dark {
+  --tint-rgb: 255 255 255; /* white overlays on dark surfaces */
+  color-scheme: dark;
+
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+
+  --card: oklch(0.17 0 0);
+  --card-foreground: oklch(0.985 0 0);
+
+  --popover: oklch(0.17 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.145 0 0);
+
+  --secondary: oklch(0.22 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+
+  --muted: oklch(0.205 0 0);
+  --muted-foreground: oklch(0.65 0 0);
+
+  --accent: oklch(0.22 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+
+  --success: oklch(0.723 0.219 149.579);
+  --warning: oklch(0.828 0.189 84.429);
+
+  --border: rgb(var(--tint-rgb) / 10%);
+  --input: rgb(var(--tint-rgb) / 12%);
+  --ring: oklch(0.556 0 0);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html, body {
+  background: var(--background);
+  color: var(--foreground);
+  /* Hard guarantee: never scroll the page sideways on any screen. `clip` (not
+     `hidden`) doesn't create a scroll container, so sticky headers + internal
+     overflow-x-auto regions (tables, kanban) keep working. */
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Native controls (date/time pickers, calendar popup) — invert icon only in dark */
+.dark input[type="date"]::-webkit-calendar-picker-indicator,
+.dark input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+.dark input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.7);
+}
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+input[type="date"]::-webkit-calendar-picker-indicator:hover,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover,
+input[type="time"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+body {
+  font-feature-settings: "rlig" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--tint-rgb) / 6%);
+  border-radius: 9999px;
+  border: 1.5px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--tint-rgb) / 14%);
+  background-clip: content-box;
+}
+/* Firefox */
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--tint-rgb) / 8%) transparent; }
+
+/* Auto-hide scrollbar: the thumb only appears while hovering / using the area. */
+.scrollbar-idle-hide { scrollbar-color: transparent transparent; }
+.scrollbar-idle-hide:hover { scrollbar-color: rgb(var(--tint-rgb) / 18%) transparent; }
+.scrollbar-idle-hide::-webkit-scrollbar-thumb { background: transparent; border: 2px solid transparent; background-clip: content-box; }
+.scrollbar-idle-hide:hover::-webkit-scrollbar-thumb { background: rgb(var(--tint-rgb) / 14%); background-clip: content-box; }
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Inputs, textareas, selects and buttons already render their own focus ring
+   (box-shadow via focus-visible:ring-*). Drop the extra global gray outline so
+   the active border isn't doubled/offset and looks consistent everywhere. */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible,
+[role="combobox"]:focus-visible,
+[role="textbox"]:focus-visible {
+  outline: none;
+  outline-offset: 0;
+}
+
+::selection {
+  background: rgb(var(--tint-rgb) / 20%);
+  color: var(--foreground);
+}
+
+/* Vercel-style utilities */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(var(--tint-rgb) / 4%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--tint-rgb) / 4%) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(rgb(var(--tint-rgb) / 8%) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@utility animate-fade-up {
+  animation: fade-up 0.4s ease-out;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@utility animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgb(var(--tint-rgb) / 6%), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* ───────── Landing flourishes (DarkDuck-style, CSS-only) ───────── */
+
+/* drifting aurora glow blobs */
+@keyframes landing-aurora {
+  0%   { transform: translate(-50%, 0) rotate(0deg) scale(1); }
+  33%  { transform: translate(-48%, -12px) rotate(2deg) scale(1.04); }
+  66%  { transform: translate(-52%, 8px) rotate(-1.5deg) scale(0.96); }
+  100% { transform: translate(-50%, 0) rotate(0deg) scale(1); }
+}
+.landing-aurora { animation: landing-aurora 22s ease-in-out infinite; }
+
+/* gentle float + pulsing glow */
+@keyframes landing-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+.landing-float { animation: landing-float 4s ease-in-out infinite; }
+
+@keyframes landing-glow-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+.landing-glow { animation: landing-glow-pulse 6s ease-in-out infinite; }
+
+/* sunrise gradient-cycle text (fits "Morning") */
+@keyframes landing-gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.landing-cycle-gradient {
+  background: linear-gradient(90deg, #f59e0b, #fb7185, #a78bfa, #f59e0b);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: landing-gradient-shift 6s linear infinite;
+}
+
+/* on-load entrance (hero) */
+@keyframes landing-fade-in-up {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.landing-reveal      { animation: landing-fade-in-up 0.8s cubic-bezier(.16,1,.3,1) both; }
+.landing-reveal-d1   { animation-delay: 0.08s; }
+.landing-reveal-d2   { animation-delay: 0.16s; }
+.landing-reveal-d3   { animation-delay: 0.24s; }
+.landing-reveal-d4   { animation-delay: 0.32s; }
+.landing-reveal-d5   { animation-delay: 0.40s; }
+
+/* infinite marquee strip (pauses on hover) */
+@keyframes landing-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.landing-marquee { animation: landing-marquee 34s linear infinite; }
+.landing-marquee:hover { animation-play-state: paused; }
+
+/* film grain texture overlay */
+.landing-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* scroll-reveal — gated by JS so content is visible without it */
+html.reveal-ready [data-reveal] { opacity: 0; transform: translateY(26px); }
+html.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s cubic-bezier(.16,1,.3,1), transform 0.7s cubic-bezier(.16,1,.3,1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-aurora, .landing-float, .landing-glow,
+  .landing-cycle-gradient, .landing-marquee, .landing-reveal { animation: none; }
+  html.reveal-ready [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* Rendered (read-mode) Tiptap checklists — keep the checkbox aligned with its text */
+.prose ul[data-type="taskList"] { list-style: none; padding-left: 0; margin: 0.4rem 0; }
+.prose ul[data-type="taskList"] li { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0.15rem 0; }
+.prose ul[data-type="taskList"] li > label { flex: 0 0 auto; margin: 0; display: inline-flex; align-items: center; height: 1.7em; user-select: none; }
+.prose ul[data-type="taskList"] li > div { flex: 1 1 auto; margin: 0; min-width: 0; }
+.prose ul[data-type="taskList"] li > div > p { margin: 0; line-height: 1.7; }
+.prose ul[data-type="taskList"] input[type="checkbox"] { width: 1rem; height: 1rem; margin: 0; accent-color: #10b981; }
+
+/* Global full-width layout toggle (persisted, set by LayoutWidthToggle) */
+html.layout-wide .app-content { max-width: none; }
+
+/* Waving hand (dashboard greeting) */
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30%, 50% { transform: rotate(14deg); }
+  20%, 40% { transform: rotate(-8deg); }
+}

@@ -1,0 +1,42 @@
+# Morning — example host crontab for the scheduled jobs under /api/cron/*.
+# ตัวอย่าง crontab สำหรับงานตั้งเวลา ปรับเวลาให้เข้ากับทีมได้เลย
+#
+# The times below are SUGGESTIONS. They are written in UTC (cron on most servers
+# runs in UTC); Bangkok time = UTC + 7, so "0 1 * * 1-5" is 08:00 Mon–Fri in Bangkok.
+# The notification jobs skip people on leave and company holidays (src/lib/notifications/should-notify.ts).
+#
+# 1. Put the real values in a file only you can read (chmod 600), e.g. /etc/morning-cron.env:
+#      MORNING_URL=https://morning.your-domain.example
+#      CRON_SECRET=<same value as in .env>
+# 2. crontab -e, then paste the lines you want. Change /opt/morning to where the repo lives.
+# scripts/cron-call.sh sends the secret through curl's stdin, so it never shows in `ps`.
+
+C=/opt/morning/scripts/cron-call.sh
+
+# ── Daily (Mon–Fri) ───────────────────────────────────────────
+0  1 * * 1-5   $C morning-digest                    # 08:00 morning digest
+30 1 * * 1-5   $C notify-checkin-morning            # 08:30 check-in reminder
+0 11 * * 1-5   $C notify-checkin-evening            # 18:00 check-out reminder
+30 11 * * 1-5  $C evening-summary                   # 18:30 evening summary
+0  2 * * 1-5   $C crm-followup                      # 09:00 CRM follow-ups due today
+0  * * * *     $C crm-sla                           # every hour: support cases past SLA
+0  2 * * *     $C goal-deadline                     # 09:00 goals ending soon
+0  1 * * *     $C birthday-anniversary              # 08:00 birthdays / work anniversaries
+0  3 * * *     $C internship-status                 # 10:00 internship status update
+
+# ── Weekly ────────────────────────────────────────────────────
+0  1 * * 1     $C notify-weekly-goal-set            # Mon 08:00 set this week's goals
+0  1 * * 1     $C email-digest                      # Mon 08:00 weekly e-mail digest
+0  2 * * 3     $C notify-weekly-goal-progress         # Wed 09:00 weekly goal check
+0  9 * * 5     $C weekly-report-reminder            # Fri 16:00 weekly report reminder
+0 10 * * 5     $C notify-weekly-report              # Fri 17:00 weekly report
+0 10 * * 5     $C weekly-digest                     # Fri 17:00 weekly digest
+
+# ── Monthly ───────────────────────────────────────────────────
+0  1 1 * *     $C notify-monthly-goal-set           # 1st 08:00 set monthly goals
+0  2 15 * *    $C notify-monthly-goal-progress         # 15th 09:00 monthly goal check
+0 10 28-31 * * $C month-end                         # last day 17:00 (the job skips other days)
+
+# ── Optional integrations ─────────────────────────────────────
+*/10 * * * *   $C publish-facebook                  # scheduled Facebook posts (needs FB_APP_*)
+0 20 * * *     $C sync-google-photos                # 03:00 refresh Google profile photos
